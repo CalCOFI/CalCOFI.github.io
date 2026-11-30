@@ -1,0 +1,144 @@
+---
+layout: default
+title: "An introduction to CalCOFI.io"
+description: "A six-minute video for a first visit to CalCOFI.io: what it is and why it exists, then the three ways to start from the front page (see it on a map, download the files, pull only what you need), CTD Transects, the documentation and the feedback button. With chapters and a transcript."
+permalink: /tutorials/intro/
+---
+{%- comment -%}
+  A tutorial (the ship's log type `tutorial`, _data/news.yml): the intro film, recorded 30 November 2026 and rendered
+  from CalCOFI/videos (intro/cues.json). The film and its poster are in the public files bucket, not in this repo:
+  a new cut replaces them at the same address, so this page and its link do not change. The captions
+  (tutorials/intro.vtt) are served from here, because a caption track from another origin needs CORS. When the film
+  is cut again, replace intro.vtt, the chapter times and the transcript below from the film's own captions.srt,
+  chapters.txt and cue sheet; the facts line under the film (length, release shown) changes with them.
+{%- endcomment -%}
+{%- assign film = "https://storage.googleapis.com/calcofi-files-public/videos/intro/calcofi-io_intro" -%}
+<section class="cc-band story-page tutorial-page">
+  <div class="cc-container">
+    <div class="cc-eyebrow">Tutorial · recorded 30 November 2026 · 6 minutes</div>
+    <h1 class="cc-h1">An introduction to CalCOFI.io</h1>
+    <p class="cc-lede">New to CalCOFI.io? Start here. In six minutes: what it is and why it exists, then a walk from
+      the front page through its three ways to start: see the data on a map, download the files, or pull only what
+      you need.</p>
+
+    <figure class="tutorial-video">
+      <div class="tutorial-frame">
+        <video id="intro-film" controls playsinline preload="metadata" poster="{{ film }}_poster.jpg">
+          <source src="{{ film }}.mp4" type="video/mp4">
+          <track kind="captions" src="{{ '/tutorials/intro.vtt' | relative_url }}" srclang="en" label="English">
+        </video>
+      </div>
+      <figcaption>6 minutes 15 seconds, with captions. It shows release v2026.11.26; the numbers on the pages grow
+        with each release. If the player does not load, <a href="{{ film }}.mp4">open the video file</a>
+        (1920 × 1080, 107 MB).</figcaption>
+    </figure>
+
+    <ul class="tutorial-materials">
+      <li><a href="{{ film }}.mp4"><b>Video</b></a><span>6:15, to watch or download</span></li>
+      <li><a href="#transcript"><b>Transcript</b></a><span>every word, on this page</span></li>
+      <li><a href="https://calcofi.io/docs/faq.html"><b>Questions</b></a><span>the frequently asked questions</span></li>
+      <li><a href="https://calcofi.io/docs/"><b>Documentation</b></a><span>the guides, when you want more</span></li>
+    </ul>
+
+    <div class="cc-prose story-text">
+      <h2 class="cc-h2">In the video</h2>
+      <p class="tutorial-note">Select a time to jump to that part.</p>
+      <ol class="tutorial-chapters">
+        <li><time data-t="0">0:00</time> Welcome: who we are, and CalCOFI since 1949</li>
+        <li><time data-t="60">1:00</time> Why CalCOFI.io: one pipeline, one standard format, dated releases</li>
+        <li><time data-t="162">2:42</time> The front page: what is sampled, and the three ways to start</li>
+        <li><time data-t="196">3:16</time> See it on a map: the Explorer and its six lenses</li>
+        <li><time data-t="241">4:01</time> Download the files: the catalog, a dataset page, what is in the zip</li>
+        <li><time data-t="277">4:37</time> Pull only what you need: the Query Builder, R and Python</li>
+        <li><time data-t="307">5:07</time> More apps: CTD Transects</li>
+        <li><time data-t="335">5:35</time> The documentation, and contributing data</li>
+        <li><time data-t="349">5:49</time> The feedback button</li>
+      </ol>
+
+      <h2 class="cc-h2">What it shows</h2>
+      <p><b>What CalCOFI.io is.</b> CalCOFI.org tells the story of the program. CalCOFI.io is its data companion:
+        the place where the program's datasets come together to discover, explore and use. Providers keep their
+        original datasets as the authoritative source. CalCOFI.io brings a copy of each into one shared database,
+        in one standard format, and publishes it as dated releases that are never altered.</p>
+      <p><b>See it on a map.</b> The Explorer shows one species or one measurement at a time, across every dataset,
+        through six lenses. A second variable can be added, and every view is a link you can share.</p>
+      <p><b>Download the files.</b> The catalog is grouped by what was measured. Each dataset has its own page with
+        one download button. The download is a zip: start with <code>obs.csv</code>; the other files explain every
+        column and give the licence and how to cite the people who collected the data.</p>
+      <p><b>Pull only what you need.</b> The Query Builder joins species and water measurements into one table, for
+        the stations and years you choose, without any code. The R and Python packages connect to the same database
+        in one line.</p>
+      <p><b>Tell us what is missing.</b> Every page has a feedback button: the speech bubble at the top. It is how
+        the site gets clearer.</p>
+
+      <h2 class="cc-h2" id="transcript">Transcript</h2>
+      <details class="tutorial-transcript">
+        <summary>Read the narration</summary>
+        <h3>Welcome</h3>
+        <p>Welcome. I'm Ben Best. With Erin Satterthwaite and Betty Huang, I build CalCOFI.io. It's an honor to show you the latest from one of the longest-running ocean surveys in the world.</p>
+        <p>CalCOFI is the California Cooperative Oceanic Fisheries Investigations. It began in 1949, after California's sardine fishery collapsed. To understand why, scientists looked beyond just one fish to the whole ecosystem, and they've returned to the same stations off California ever since, four times a year.</p>
+        <p>It's a partnership of NOAA Fisheries, the California Department of Fish and Wildlife, and Scripps Institution of Oceanography.</p>
+        <p>CalCOFI.org tells the story of the program, its history and its people. CalCOFI.io is its data companion, where all that data comes together for you to discover, explore and use.</p>
+        <h3>Why CalCOFI.io</h3>
+        <p>The “io” is nerd-speak for input and output: data in, information out. For years that flow was slow. More than seventy-five years of measurements sat in dozens of separate datasets in different labs with formats, column names and quality checks that changed over the decades.</p>
+        <p>They couldn't easily be seen together, and combining them was slow, careful work.</p>
+        <p>So we modernized the whole system around one pipeline. Providers keep their original datasets as the authoritative source. CalCOFI.io brings a copy of each into a shared database: the same data, one standard format, with one set of stations, species names and measurement units.</p>
+        <p>Every dataset is stored in a common set of tables. This shared schema is the real power: the same query across any and all datasets can drive the website, applications, and functions in R or Python.</p>
+        <p>We publish the integrated database as dated releases. A published release is never altered: new data go into a new release, and the apps show them right away. What was hard is now easy: sardine larvae and temperature can sit on the same map and in the same table, saving you hundreds of hours.</p>
+        <p>The aim is data that are FAIR. Findable: every dataset has a page that search engines and catalogs can read. Accessible: open files, no login. Interoperable: formats your tools already speak. Reusable: a DOI on every release, and public code.</p>
+        <p>One goal drives all of it: less time between an observation at sea and information you can act on. Let me show you.</p>
+        <h3>The front door</h3>
+        <p>This is calcofi.io: more than seventy-five years, more than eight hundred fifty cruises, about a thousand species and hundreds of millions of measurements.</p>
+        <p>Here's how they're collected: one ship on the same line, with nets, bottles and sensors from the surface to 500 meters down, and visual observations of seabirds and marine mammals.</p>
+        <p>The page asks one question: where do you want to start? See it on a map, download the files, or pull only what you need. We’ll open each one. And wherever you are, this button sends us your feedback.</p>
+        <h3>Card one: see it on a map</h3>
+        <p>First, see it on a map. The Explorer shows one species or one measurement at a time, across every dataset, under a title you can edit like a sentence. These are sardine larvae.</p>
+        <p>Six lenses show the same data six ways, summarized: by station, in hexagons, by region, as contours, along one cruise, or sliced down through the water.</p>
+        <p>You can also add a second variable. Here is sea temperature in the same hexagons as the sardine larvae: biology and environment, side by side.</p>
+        <p>No server does this work. The queries run right in your browser, so every view is a link you can share, and every download carries its citation and its code to extract the exact same data.</p>
+        <h3>Card two: download the files</h3>
+        <p>Second, download the files. Datasets opens the catalog, grouped by what was measured. Species and measurements have catalogs of their own.</p>
+        <p>Pick a category, then a dataset. Here are the CTD casts. Each dataset has its own page: what is in it, when and where it was sampled, and one download button.</p>
+        <p>Click it, and the whole dataset arrives as one zip file. Open it and start with obs.csv. That's the observations data. The other files explain every column and give you the licence and how to cite the people who collected it.</p>
+        <h3>Card three: pull only what you need</h3>
+        <p>Third, pull only what you need. The Query Builder joins species and water measurements into one table, for the stations and years you choose, without any code.</p>
+        <p>If you write code, the R and Python packages connect to the database in one line.</p>
+        <p>Underneath is what makes this different. Most data systems keep the database behind a firewall and answer only the questions their builders plan for. We publish all of the data in cloud-optimized formats, so you can directly ask any question you like.</p>
+        <h3>More apps: CTD Transects</h3>
+        <p>There is more under Map: All apps lists every application. CTD Transects draws a section for every line of every cruise since 1993.</p>
+        <p>This is the fall 2026 cruise. The CTD team sent their first quality-checked casts from the ship. By the next evening they were public, marked preliminary, with a DOI, while the ship was still at sea. Observation to information in days, not years.</p>
+        <h3>The docs and contributing data</h3>
+        <p>It is all written down in one book of documentation, under Learn. And if you collect data, Contribute shows what a dataset needs, and how it stays in a private preview until you as a data provider have reviewed it.</p>
+        <h3>Tell us what you think</h3>
+        <p>That's CalCOFI.io: find it, see it, pull it and cite it.</p>
+        <p>One last request: we need your feedback. Every page has a feedback button. Click it. Tell us what’s confusing or missing or slow. That’s how CalCOFI.io gets more efficient, easier to navigate and clearer for everyone. Thanks for watching.</p>
+      </details>
+    </div>
+
+    <ul class="story-links">
+      <li><a class="cc-text-link" href="https://calcofi.io/docs/faq.html">Frequently asked questions</a></li>
+      <li><a class="cc-text-link" href="https://calcofi.io/docs/">The documentation</a></li>
+      <li><a class="cc-text-link" href="{{ '/tutorials/db-tour-2026-11/' | relative_url }}">A longer tour of the database</a></li>
+      <li><a class="cc-text-link" href="{{ '/news/?type=tutorial' | relative_url }}">All tutorials</a></li>
+    </ul>
+    <p class="story-cite">Presented by Ben Best (Ocean Metrics), with Erin Satterthwaite (California Sea Grant and
+      CalCOFI, Scripps Institution of Oceanography) and Betty Huang (Scripps Institution of Oceanography, UC San
+      Diego). Data shown: CalCOFI Integrated Database, release v2026.11.26
+      (<a href="https://doi.org/10.5281/zenodo.24562907">doi:10.5281/zenodo.24562907</a>). Archive footage:
+      “CalCOFI: Surveying Change in the Sea”, produced for CalCOFI's 40th anniversary, © 1989 Scripps Institution
+      of Oceanography Video Productions; historical photographs from the Pat Hathaway Collection. Music: “The
+      Endless River - Ambient” by Geoff Harvey - Pixabay, under the Pixabay Content License.</p>
+  </div>
+</section>
+<script>
+  // a chapter's time jumps the film to that moment and plays it
+  (function () {
+    var v = document.getElementById("intro-film"); if (!v) return;
+    document.querySelectorAll(".tutorial-chapters time[data-t]").forEach(function (t) {
+      t.setAttribute("role", "button"); t.tabIndex = 0;
+      var go = function () { v.currentTime = Number(t.dataset.t); v.play(); v.scrollIntoView({ behavior: "smooth", block: "center" }); };
+      t.addEventListener("click", go);
+      t.addEventListener("keydown", function (e) { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); go(); } });
+    });
+  })();
+</script>
