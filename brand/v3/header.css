@@ -129,6 +129,7 @@
 .cc-header.cc-nav-open .cc-nav .cc-car { display: none; }
 .cc-header.cc-nav-open .cc-dd, .cc-header.cc-nav-open .cc-dd-2, .cc-header.cc-nav-open .cc-m2.shut > .cc-dd {
   position: static; display: block; visibility: visible; opacity: 1; min-width: 0;
+  transform: none;   /* the centred panel (.cc-dd-c, Learn) is shifted half its width to the left under its word: inline in the column that shift put its lines off the left edge of a phone */
   margin: -4px 0 6px; padding: 0 0 0 12px; border: 0; box-shadow: none; background: transparent; }
 .cc-header.cc-nav-open .cc-dd::after, .cc-header.cc-nav-open .cc-dd::before, .cc-header.cc-nav-open .cc-dd hr,
 .cc-header.cc-nav-open .cc-dd small, .cc-header.cc-nav-open .cc-dd h5 { display: none; }

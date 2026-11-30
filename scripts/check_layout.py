@@ -3812,6 +3812,14 @@ def check(path, r, width, theme, fails, notes):
             # in the column a menu's word is a heading over lines that are all drawn: it says expanded
             if any(x != "true" for x in pm.get("headsSay") or []):
                 fails.append(f"{where}: in the open column the menus' words say aria-expanded={pm['headsSay']}, but every line is drawn")
+            # every line is inside the window from side to side (Ben, 2026-11-30, on a phone: the lines of Learn
+            # could not be read or pressed. Learn's panel is the centred one, and its translateX(-50%) outlived
+            # the open column's `position: static`, so its lines sat half a column off the left edge. They were
+            # still drawn, still one column and made no horizontal scroll, so nothing above caught it)
+            outside = [(x["text"], x["left"], x["right"]) for x in lines if x["drawn"] and (x["left"] < -1 or x["right"] > width + 1)]
+            if outside:
+                fails.append(f"{where}: {len(outside)} line(s) of the open phone menu lie outside the {width}px window "
+                             f"(text, left, right): {outside[:5]}")
             # every line can be scrolled into the window (the header is sticky: the page cannot scroll it)
             if pm.get("unreachable"):
                 fails.append(f"{where}: {len(pm['unreachable'])} line(s) of the open menu cannot be brought into the "
@@ -3823,7 +3831,7 @@ def check(path, r, width, theme, fails, notes):
                 fails.append(f"{where}: the phone menu does not close on Escape")
             if not fails or not any(where in f and "phone menu" in f for f in fails):
                 notes.append(f"{where}: the phone menu opens with {pm['wordsOpen']} items, {pm['subsOpen']} menus inline and "
-                             f"{len(drawn)} lines in one column ({pm.get('menuH')}px tall), no horizontal scroll, closes on Escape")
+                             f"{len(drawn)} lines in one column inside the window ({pm.get('menuH')}px tall), no horizontal scroll, closes on Escape")
     elif pm and pm["buttonShown"]:
         fails.append(f"{where}: the menu button is visible at {width}px; it belongs under {NAV_BREAK}px only")
 
