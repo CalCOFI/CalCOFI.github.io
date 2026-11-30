@@ -1,0 +1,433 @@
+WEBVTT
+
+1
+00:00:07.000 --> 00:00:10.750
+Welcome. I'm Ben Best. With Erin
+Satterthwaite and Betty Huang,
+
+2
+00:00:10.750 --> 00:00:16.950
+I build CalCOFI.io. It's an honor to show you
+the latest from one of the longest-running
+
+3
+00:00:16.950 --> 00:00:18.510
+ocean surveys in the world.
+
+4
+00:00:18.890 --> 00:00:23.890
+CalCOFI is the California Cooperative
+Oceanic Fisheries Investigations.
+
+5
+00:00:23.890 --> 00:00:28.290
+It began in 1949, after California's
+sardine fishery collapsed.
+
+6
+00:00:28.290 --> 00:00:32.770
+To understand why, scientists looked beyond
+just one fish to the whole ecosystem,
+
+7
+00:00:32.770 --> 00:00:37.150
+and they've returned to the same
+stations off California ever since,
+
+8
+00:00:37.150 --> 00:00:38.030
+four times a year.
+
+9
+00:00:38.330 --> 00:00:41.870
+It's a partnership of NOAA Fisheries,
+the California Department of Fish and
+
+10
+00:00:41.870 --> 00:00:44.470
+Wildlife, and Scripps
+Institution of Oceanography.
+
+11
+00:00:44.920 --> 00:00:50.640
+CalCOFI.org tells the story of the
+program, its history and its people.
+
+12
+00:00:50.640 --> 00:00:57.520
+CalCOFI.io is its data companion, where
+all that data comes together for you
+
+13
+00:00:57.520 --> 00:00:59.740
+to discover, explore and use.
+
+14
+00:01:00.340 --> 00:01:03.980
+The "io" is nerd-speak
+for input and output:
+
+15
+00:01:03.980 --> 00:01:09.080
+data in, information out. For
+years that flow was slow.
+
+16
+00:01:09.080 --> 00:01:13.380
+More than seventy-five years of measurements
+sat in dozens of separate datasets
+
+17
+00:01:13.380 --> 00:01:18.940
+in different labs with formats, column
+names and quality checks that changed
+
+18
+00:01:18.940 --> 00:01:20.000
+over the decades.
+
+19
+00:01:20.300 --> 00:01:23.790
+They couldn't easily be seen together,
+and combining them was slow,
+
+20
+00:01:23.790 --> 00:01:24.810
+careful work.
+
+21
+00:01:25.160 --> 00:01:28.680
+So we modernized the whole
+system around one pipeline.
+
+22
+00:01:28.680 --> 00:01:32.740
+Providers keep their original
+datasets as the authoritative source.
+
+23
+00:01:32.740 --> 00:01:37.400
+CalCOFI.io brings a copy of
+each into a shared database:
+
+24
+00:01:37.400 --> 00:01:42.020
+the same data, one standard
+format, with one set of stations,
+
+25
+00:01:42.020 --> 00:01:43.940
+species names and measurement units.
+
+26
+00:01:44.240 --> 00:01:47.780
+Every dataset is stored in
+a common set of tables.
+
+27
+00:01:47.780 --> 00:01:52.440
+This shared schema is the real power: the
+same query across any and all datasets
+
+28
+00:01:52.440 --> 00:01:57.580
+can drive the website, applications,
+and functions in R or Python.
+
+29
+00:01:57.910 --> 00:02:01.690
+We publish the integrated
+database as dated releases.
+
+30
+00:02:01.690 --> 00:02:05.550
+A published release is never altered:
+new data go into a new release,
+
+31
+00:02:05.550 --> 00:02:09.630
+and the apps show them right
+away. What was hard is now easy:
+
+32
+00:02:09.630 --> 00:02:14.130
+sardine larvae and temperature can sit
+on the same map and in the same table,
+
+33
+00:02:14.130 --> 00:02:15.790
+saving you hundreds of hours.
+
+34
+00:02:16.090 --> 00:02:20.850
+The aim is data that are FAIR. Findable:
+every dataset has a page that search
+
+35
+00:02:20.850 --> 00:02:24.170
+engines and catalogs can read. Accessible:
+
+36
+00:02:24.170 --> 00:02:30.990
+open files, no login. Interoperable:
+formats your tools already speak.
+
+37
+00:02:30.990 --> 00:02:34.520
+Reusable: a DOI on every
+release, and public code.
+
+38
+00:02:34.850 --> 00:02:40.010
+One goal drives all of it: less time between
+an observation at sea and information
+
+39
+00:02:40.010 --> 00:02:42.350
+you can act on. Let me show you.
+
+40
+00:02:42.970 --> 00:02:48.010
+This is calcofi.io: more than seventy-five
+years, more than eight hundred fifty
+
+41
+00:02:48.010 --> 00:02:52.730
+cruises, about a thousand species and
+hundreds of millions of measurements.
+
+42
+00:02:53.030 --> 00:02:57.030
+Here's how they're collected: one
+ship on the same line, with nets,
+
+43
+00:02:57.030 --> 00:03:02.350
+bottles and sensors from the surface to
+500 meters down, and visual observations
+
+44
+00:03:02.350 --> 00:03:04.260
+of seabirds and marine mammals.
+
+45
+00:03:04.560 --> 00:03:08.200
+The page asks one question:
+where do you want to start?
+
+46
+00:03:08.200 --> 00:03:11.880
+See it on a map, download the
+files, or pull only what you need.
+
+47
+00:03:11.880 --> 00:03:16.180
+We’ll open each one. And wherever you
+are, this button sends us your feedback.
+
+48
+00:03:16.780 --> 00:03:21.940
+First, see it on a map. The Explorer
+shows one species or one measurement at
+
+49
+00:03:21.940 --> 00:03:26.800
+a time, across every dataset, under a
+title you can edit like a sentence.
+
+50
+00:03:26.800 --> 00:03:28.070
+These are sardine larvae.
+
+51
+00:03:28.440 --> 00:03:32.340
+Six lenses show the same
+data six ways, summarized:
+
+52
+00:03:32.340 --> 00:03:37.760
+by station, in hexagons, by region,
+as contours, along one cruise,
+
+53
+00:03:37.760 --> 00:03:39.300
+or sliced down through the water.
+
+54
+00:03:39.600 --> 00:03:44.000
+You can also add a second variable. Here
+is sea temperature in the same hexagons
+
+55
+00:03:44.000 --> 00:03:48.650
+as the sardine larvae: biology
+and environment, side by side.
+
+56
+00:03:49.150 --> 00:03:53.070
+No server does this work. The
+queries run right in your browser,
+
+57
+00:03:53.070 --> 00:03:57.790
+so every view is a link you can share,
+and every download carries its citation
+
+58
+00:03:57.790 --> 00:04:00.880
+and its code to extract
+the exact same data.
+
+59
+00:04:01.610 --> 00:04:07.470
+Second, download the files. Datasets
+opens the catalog, grouped by what was
+
+60
+00:04:07.470 --> 00:04:11.100
+measured. Species and measurements
+have catalogs of their own.
+
+61
+00:04:11.400 --> 00:04:16.160
+Pick a category, then a dataset.
+Here are the CTD casts.
+
+62
+00:04:16.160 --> 00:04:21.780
+Each dataset has its own page: what is
+in it, when and where it was sampled,
+
+63
+00:04:21.780 --> 00:04:23.060
+and one download button.
+
+64
+00:04:23.360 --> 00:04:26.970
+Click it, and the whole dataset
+arrives as one zip file.
+
+65
+00:04:26.970 --> 00:04:31.810
+Open it and start with obs.csv.
+That's the observations data.
+
+66
+00:04:31.810 --> 00:04:35.650
+The other files explain every column and
+give you the licence and how to cite
+
+67
+00:04:35.650 --> 00:04:37.450
+the people who collected it.
+
+68
+00:04:38.050 --> 00:04:42.490
+Third, pull only what you need. The Query
+Builder joins species and water measurements
+
+69
+00:04:42.490 --> 00:04:47.460
+into one table, for the stations and
+years you choose, without any code.
+
+70
+00:04:47.760 --> 00:04:51.870
+If you write code, the R and Python
+packages connect to the database in one
+
+71
+00:04:51.870 --> 00:04:52.160
+line.
+
+72
+00:04:52.460 --> 00:04:56.220
+Underneath is what makes this different.
+Most data systems keep the database
+
+73
+00:04:56.220 --> 00:05:00.740
+behind a firewall and answer only the
+questions their builders plan for.
+
+74
+00:05:00.740 --> 00:05:05.340
+We publish all of the data in
+cloud-optimized formats, so you can directly
+
+75
+00:05:05.340 --> 00:05:07.300
+ask any question you like.
+
+76
+00:05:07.970 --> 00:05:13.070
+There is more under Map: All
+apps lists every application.
+
+77
+00:05:13.070 --> 00:05:17.640
+CTD Transects draws a section for
+every line of every cruise since 1993.
+
+78
+00:05:17.940 --> 00:05:23.140
+This is the fall 2026 cruise. The CTD
+team sent their first quality-checked
+
+79
+00:05:23.140 --> 00:05:28.000
+casts from the ship. By the next evening
+they were public, marked preliminary,
+
+80
+00:05:28.000 --> 00:05:31.700
+with a DOI, while the
+ship was still at sea.
+
+81
+00:05:31.700 --> 00:05:34.690
+Observation to information
+in days, not years.
+
+82
+00:05:35.300 --> 00:05:39.500
+It is all written down in one book
+of documentation, under Learn.
+
+83
+00:05:39.500 --> 00:05:43.160
+And if you collect data, Contribute
+shows what a dataset needs,
+
+84
+00:05:43.160 --> 00:05:48.480
+and how it stays in a private preview
+until you as a data provider have reviewed
+
+85
+00:05:48.480 --> 00:05:48.750
+it.
+
+86
+00:05:49.350 --> 00:05:54.280
+That's CalCOFI.io: find it,
+see it, pull it and cite it.
+
+87
+00:05:54.840 --> 00:05:59.190
+One last request: we need your feedback.
+Every page has a feedback button.
+
+88
+00:05:59.190 --> 00:06:02.850
+Click it. Tell us what’s
+confusing or missing or slow.
+
+89
+00:06:02.850 --> 00:06:07.150
+That’s how CalCOFI.io gets more efficient,
+easier to navigate and clearer for
+
+90
+00:06:07.150 --> 00:06:08.900
+everyone. Thanks for watching.
