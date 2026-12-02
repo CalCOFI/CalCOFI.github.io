@@ -9,6 +9,9 @@
 #           notes heading that is not the story)
 #   title:  one line, declarative
 #   body:   one or two sentences
+#   image:  a story or a tutorial: its 16:9 picture in images/latest/ (640 x 360), for the front door's Latest band
+#   card:   the same: one short line for that band, where the body is too long for a card
+#   video:  true when the picture is a film's frame (it wears a play mark)
 #   url:    where to read more (a story: its page under /stories/; a tutorial: under /tutorials/)
 #
 # A STORY is something the data show (a cruise's finding, a film made from the release), where every other type
@@ -29,6 +32,9 @@
   title: "An introduction to CalCOFI.io, in five minutes"
   body: "A video for a first visit: what CalCOFI.io is and why it exists, then the three ways to start from the front page (see it on a map, download the files, pull only what you need), CTD Transects and the feedback button. With chapters, captions and a transcript."
   url: /tutorials/intro/
+  image: /images/latest/intro.jpg
+  card: "What CalCOFI.io is, and three ways to start."
+  video: true
 
 - date: 2026-11-17   # the day PR #45 was reconciled; set this to the day it is merged
   type: site
@@ -41,6 +47,9 @@
   title: "The warmest fall ocean in CalCOFI's record"
   body: "The fall 2026 cruise found the upper 50 m off Southern California 4.4 °C (7.8 °F) above the 1993–2013 fall average, and 11.9 °C (21.3 °F) above it at 50–60 m off San Diego: the largest departures since 1949, far above the 2014–2016 Blob and El Niño. A 35-second film, in °C, °F or both. Preliminary data."
   url: /stories/elnino-2026/
+  image: /images/latest/elnino-2026.jpg
+  card: "A 35-second film of the fall 2026 cruise. Preliminary data."
+  video: true
 
 - date: 2026-11-12
   type: tutorial
