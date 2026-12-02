@@ -83,6 +83,8 @@
       <a class="hero-share" href="{{ provide_url }}"><i class="cc-i cc-i-el-contributes" aria-hidden="true"></i>Contribute</a>
       <a class="hero-share" href="https://calcofi.io/docs/cite.html"><i class="cc-i cc-i-el-cite" aria-hidden="true"></i>Cite the data</a>
       <a class="hero-share" href="#monitor"><i class="cc-i cc-i-door-monitor" aria-hidden="true"></i>Statewide monitoring</a>
+      {%- comment -%} the Latest band lies under the fold: nothing else on the first screen says it is there (2026-12-02) {%- endcomment -%}
+      {%- if site.data.latest.size > 0 %}<a class="hero-share" href="#latest"><i class="cc-i cc-i-el-release" aria-hidden="true"></i>Latest</a>{% endif %}
     </nav>
     <span>Line 90 sea floor, GEBCO 2025</span>
   </div></div>

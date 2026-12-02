@@ -2216,6 +2216,7 @@ body:has(.cc-wave-own) .cc-wave-auto { display: none; }
    the words: up to 1,620 px, with about 86 px clear at each edge */
 @media (min-width: 901px) { .fd-mon > .cc-container { max-width: min(1620px, calc(100% - 173px)); } }
 
+.latest { scroll-margin-top: var(--header-h); }
 /* ── the front door's Latest band (_includes/latest.html) ─────────────────────── */
 .latest-head { display: flex; align-items: baseline; justify-content: space-between; gap: calc(var(--space) * 2); margin-bottom: calc(var(--space) * 2); }
 .latest-head .cc-h2 { margin: 0; }
@@ -2224,8 +2225,8 @@ body:has(.cc-wave-own) .cc-wave-auto { display: none; }
 .latest-pic { position: relative; aspect-ratio: 16 / 9; display: grid; place-items: center; background: var(--cc-navy, #182b49); color: #fff; overflow: hidden; }
 .latest-pic img { width: 100%; height: 100%; object-fit: cover; display: block; }
 .latest-pic .cc-i { font-size: 72px; }
-.latest-play { position: absolute; inset: 0; margin: auto; width: 52px; height: 52px; border-radius: 50%; background: rgba(24, 43, 73, .82); box-shadow: 0 0 0 2px #fff; }
-.latest-play::after { content: ""; position: absolute; left: 20px; top: 15px; border-left: 17px solid #fff; border-top: 11px solid transparent; border-bottom: 11px solid transparent; }
+.latest-play { position: absolute; right: 10px; bottom: 10px; width: 44px; height: 44px; border-radius: 50%; background: rgba(24, 43, 73, .82); box-shadow: 0 0 0 2px #fff; }
+.latest-play::after { content: ""; position: absolute; left: 17px; top: 13px; border-left: 14px solid #fff; border-top: 9px solid transparent; border-bottom: 9px solid transparent; }
 .latest-b { padding: calc(var(--space) * 1.5) calc(var(--space) * 2) calc(var(--space) * 2); min-width: 0; }
 .latest-k { display: flex; align-items: center; gap: 10px; margin: 0 0 6px; font-size: 13.5px; color: var(--muted); }
 .latest-k .cc-chip { font-size: 10.5px; }
