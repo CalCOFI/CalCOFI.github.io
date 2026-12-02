@@ -26,8 +26,8 @@
 
 - date: 2026-11-30
   type: tutorial
-  title: "An introduction to CalCOFI.io, in six minutes"
-  body: "A video for a first visit: what CalCOFI.io is and why it exists, then the three ways to start from the front page (see it on a map, download the files, pull only what you need), CTD Transects, the documentation and the feedback button. With chapters, captions and a transcript."
+  title: "An introduction to CalCOFI.io, in five minutes"
+  body: "A video for a first visit: what CalCOFI.io is and why it exists, then the three ways to start from the front page (see it on a map, download the files, pull only what you need), CTD Transects and the feedback button. With chapters, captions and a transcript."
   url: /tutorials/intro/
 
 - date: 2026-11-17   # the day PR #45 was reconciled; set this to the day it is merged
