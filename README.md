@@ -419,7 +419,8 @@ under the first screen, after the panels, as compact bordered tiles with the pic
 A hand-written row may carry `image:` (16:9, `images/latest/`; drawn 124 px wide, so a film's thumbnail and not a frame
 of it, with the upper right clear for the play mark), `card:` (one short line) and `video: true`; one
 without a picture wears the glyph of its kind. The tiles are newest first. Beside them, under **New here?**, the row with
-`pin: true` (the introduction) keeps its place as the news moves on, and is never also a Latest tile.
+`pin: true` (the introduction) keeps its place as the news moves on, and is never also a Latest tile. The band and the
+footer keep the hero's column, which grows with the window (`--hz` and `--hcol`, `assets/hero.css`).
 
 A `news.yml` row carrying `version:` or `dataset_key:` **replaces** the generated entry of that key —
 for a wrong `since_version`, or a notes heading that is not the story. The header's **News** link

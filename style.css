@@ -2219,42 +2219,43 @@ body:has(.cc-wave-own) .cc-wave-auto { display: none; }
 /* ── the front door's Latest band (_includes/latest.html) ─────────────────────── */
 /* compact tiles, the picture beside the words (Ben, 2026-12-03: the tall cards were too big for a release's plain glyph);
    the border draws the tile in both themes: in light --panel-2 is the page's own white, and a card of it alone floats */
-.latest { scroll-margin-top: var(--header-h); padding-block: calc(var(--space) * 3); }
-.latest-head { display: flex; align-items: baseline; justify-content: space-between; gap: calc(var(--space) * 2); margin-bottom: calc(var(--space) * 1.5); }
-.latest-head .cc-h2 { margin: 0; font-size: 28px; }
-.latest-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: calc(var(--space) * 2); }
-.latest-card { position: relative; display: flex; align-items: flex-start; gap: 14px; min-width: 0; padding: 12px; border: 1px solid var(--border); border-radius: var(--radius-card); background: var(--panel); }
-.latest-pic { position: relative; flex: 0 0 136px; aspect-ratio: 16 / 9; display: grid; place-items: center; border-radius: 6px; background: var(--cc-navy, #182b49); color: #fff; overflow: hidden; }
+.latest { scroll-margin-top: var(--header-h); padding-block: calc(var(--space) * 3 * var(--lz, 1)); }
+.latest-head { display: flex; align-items: baseline; justify-content: space-between; gap: calc(var(--space) * 2 * var(--lz, 1)); margin-bottom: calc(var(--space) * 1.5 * var(--lz, 1)); }
+.latest-head .cc-h2 { margin: 0; font-size: calc(28px * var(--lz, 1)); }
+.latest-head .cc-text-link { font-size: calc(0.8em * var(--lz, 1)); }
+.latest-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: calc(var(--space) * 2 * var(--lz, 1)); }
+.latest-card { position: relative; display: flex; align-items: flex-start; gap: calc(14px * var(--lz, 1)); min-width: 0; padding: calc(12px * var(--lz, 1)); border: 1px solid var(--border); border-radius: var(--radius-card); background: var(--panel); }
+.latest-pic { position: relative; flex: 0 0 calc(136px * var(--lz, 1)); aspect-ratio: 16 / 9; display: grid; place-items: center; border-radius: 6px; background: var(--cc-navy, #182b49); color: #fff; overflow: hidden; }
 .latest-pic img { width: 100%; height: 100%; object-fit: cover; display: block; }
-.latest-glyph { flex-basis: 52px; aspect-ratio: 1; background: var(--accent-bg, transparent); color: var(--accent); }
-.latest-glyph .cc-i { font-size: 30px; }
-.latest-play { position: absolute; right: 4px; top: 4px; width: 22px; height: 22px; border-radius: 50%; background: rgba(24, 43, 73, .85); box-shadow: 0 0 0 1.5px #fff; }
-.latest-play::after { content: ""; position: absolute; left: 8px; top: 6px; border-left: 8px solid #fff; border-top: 5px solid transparent; border-bottom: 5px solid transparent; }
+.latest-glyph { flex-basis: calc(52px * var(--lz, 1)); aspect-ratio: 1; background: var(--accent-bg, transparent); color: var(--accent); }
+.latest-glyph .cc-i { font-size: calc(30px * var(--lz, 1)); }
+.latest-play { position: absolute; right: calc(4px * var(--lz, 1)); top: calc(4px * var(--lz, 1)); width: calc(22px * var(--lz, 1)); height: calc(22px * var(--lz, 1)); border-radius: 50%; background: rgba(24, 43, 73, .85); box-shadow: 0 0 0 1.5px #fff; }
+.latest-play::after { content: ""; position: absolute; left: calc(8px * var(--lz, 1)); top: calc(6px * var(--lz, 1)); border-left: calc(8px * var(--lz, 1)) solid #fff; border-top: calc(5px * var(--lz, 1)) solid transparent; border-bottom: calc(5px * var(--lz, 1)) solid transparent; }
 .latest-b { flex: 1; min-width: 0; }
-.latest-k { display: flex; flex-wrap: wrap; align-items: center; gap: 2px 8px; margin: 0 0 4px; font-size: 13px; color: var(--muted); }
-.latest-k .cc-chip { font-size: 10px; }
-.latest-b h3 { margin: 0; font-family: var(--sans); font-size: 16px; font-weight: 700; line-height: 1.25; text-transform: none; letter-spacing: 0; overflow-wrap: anywhere; }
+.latest-k { display: flex; flex-wrap: wrap; align-items: center; gap: calc(2px * var(--lz, 1)) calc(8px * var(--lz, 1)); margin: 0 0 calc(4px * var(--lz, 1)); font-size: calc(13px * var(--lz, 1)); color: var(--muted); }
+.latest-k .cc-chip { font-size: calc(10px * var(--lz, 1)); }
+.latest-b h3 { margin: 0; font-family: var(--sans); font-size: calc(16px * var(--lz, 1)); font-weight: 700; line-height: 1.25; text-transform: none; letter-spacing: 0; overflow-wrap: anywhere; }
 .latest-b h3 a { color: var(--fg); text-decoration: none; }
 .latest-b h3 a::after { content: ""; position: absolute; inset: 0; }       /* the whole card is the link, named once */
 .latest-card:hover { border-color: var(--accent); }
 .latest-card:hover h3 a { color: var(--accent); text-decoration: underline; }
 .latest-card:focus-within { outline: 2px solid var(--accent); outline-offset: 2px; }
-.latest-b p:last-child { margin: 4px 0 0; font-size: 14px; line-height: 1.35; color: var(--muted); }
+.latest-b p:last-child { margin: calc(4px * var(--lz, 1)) 0 0; font-size: calc(14px * var(--lz, 1)); line-height: 1.35; color: var(--muted); }
 /* two columns: the pinned introduction keeps its place, the news beside it is a list that moves on (Ben, 2026-12-03) */
-.latest.has-pin .latest-cols { display: grid; grid-template-columns: minmax(0, 17fr) minmax(0, 36fr); gap: calc(var(--space) * 3.5); }
+.latest.has-pin .latest-cols { display: grid; grid-template-columns: minmax(0, 17fr) minmax(0, 36fr); gap: calc(var(--space) * 3.5 * var(--lz, 1)); }
 .latest.has-pin .latest-new, .latest.has-pin .latest-news { display: flex; flex-direction: column; min-width: 0; }
-.latest.has-pin .latest-grid { flex: 1; grid-template-columns: 1fr; gap: calc(var(--space) * 1.25); }
-.latest.has-pin .latest-grid .latest-card { align-items: center; padding: 8px 12px 8px 8px; }
-.latest.has-pin .latest-k { margin-bottom: 2px; }
-.latest.has-pin .latest-grid p:last-child { margin-top: 2px; }
-.latest.has-pin .latest-grid .latest-pic { flex-basis: 124px; aspect-ratio: 16 / 9; }
+.latest.has-pin .latest-grid { flex: 1; grid-template-columns: 1fr; gap: calc(var(--space) * 1.25 * var(--lz, 1)); }
+.latest.has-pin .latest-grid .latest-card { align-items: center; padding: calc(8px * var(--lz, 1)) calc(12px * var(--lz, 1)) calc(8px * var(--lz, 1)) calc(8px * var(--lz, 1)); }
+.latest.has-pin .latest-k { margin-bottom: calc(2px * var(--lz, 1)); }
+.latest.has-pin .latest-grid p:last-child { margin-top: calc(2px * var(--lz, 1)); }
+.latest.has-pin .latest-grid .latest-pic { flex-basis: calc(124px * var(--lz, 1)); aspect-ratio: 16 / 9; }
 .latest.has-pin .latest-grid .latest-glyph { background: none; }            /* as wide as a picture so the words line up, the glyph alone in it */
-.latest-pin { flex: 1; flex-direction: column; align-items: stretch; gap: 10px; padding: 10px; }
+.latest-pin { flex: 1; flex-direction: column; align-items: stretch; gap: calc(10px * var(--lz, 1)); padding: calc(10px * var(--lz, 1)); }
 .latest-pin .latest-pic { flex: none; }
-.latest-pin .latest-b h3 { font-size: 17px; }
-.latest.has-pin .latest-head { min-height: 34px; align-items: center; }
-.latest-pin .latest-play { right: 10px; top: 10px; width: 44px; height: 44px; box-shadow: 0 0 0 2px #fff; }
-.latest-pin .latest-play::after { left: 17px; top: 13px; border-left-width: 14px; border-top-width: 9px; border-bottom-width: 9px; }
+.latest-pin .latest-b h3 { font-size: calc(17px * var(--lz, 1)); }
+.latest.has-pin .latest-head { min-height: calc(34px * var(--lz, 1)); align-items: center; }
+.latest-pin .latest-play { right: calc(10px * var(--lz, 1)); top: calc(10px * var(--lz, 1)); width: calc(44px * var(--lz, 1)); height: calc(44px * var(--lz, 1)); box-shadow: 0 0 0 2px #fff; }
+.latest-pin .latest-play::after { left: calc(17px * var(--lz, 1)); top: calc(13px * var(--lz, 1)); border-left-width: calc(14px * var(--lz, 1)); border-top-width: calc(9px * var(--lz, 1)); border-bottom-width: calc(9px * var(--lz, 1)); }
 @media (max-width: 1100px) { .latest-grid { grid-template-columns: 1fr; gap: calc(var(--space) * 1.5); } }
 @media (max-width: 860px) { .latest.has-pin .latest-cols { grid-template-columns: 1fr; gap: calc(var(--space) * 3); } }
 @media (max-width: 480px) { .latest.has-pin .latest-grid .latest-pic { flex-basis: 104px; } .latest.has-pin .latest-grid .latest-glyph { flex-basis: 44px; aspect-ratio: 1; } }

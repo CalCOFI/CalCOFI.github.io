@@ -484,6 +484,11 @@ HERO_JS = r"""
       start: h2 ? Object.assign(box(h2), { color: w.getComputedStyle(h2).color.replace(/\s/g, "") }) : null,
       tag: tag ? { visible: vis(tag), display: w.getComputedStyle(tag).display, w: Math.round(tag.getBoundingClientRect().width) } : null,
       nums: nums.map(n => Object.assign(box(n), { label: ((n.querySelector("dt") || {}).textContent || "").trim() })),
+      // the column under the first screen, as drawn inside its padding: the Latest band's and the footer's
+      under: [".latest > .cc-container", ".v2-footer > .cc-container", ".cc-footer-bar > .cc-container"].map(q => {
+        const el = d.querySelector(q); if (!el) return null;
+        const s = w.getComputedStyle(el), b = el.getBoundingClientRect();
+        return { q, left: Math.round(b.left + parseFloat(s.paddingLeft)), right: Math.round(b.right - parseFloat(s.paddingRight)) }; }).filter(Boolean),
       drawn: sea ? sea.children.length : 0, ridge: !!(sea && sea.querySelector(".ridge")), floorData,
       svgPins: sea ? sea.querySelectorAll("a.pin").length : 0
     };
@@ -1910,6 +1915,8 @@ MAX_SPECIES_INDEX_H = 2220   # issue #30: /species/ at 1470, nothing open — th
 MAX_SPECIES_PAGE_H = 1500    # issue #30: a taxon page at 1470, nothing open — ~1,200 + 25 %
 # the front door (issue #30; the seven tasks of 2026-11-16; front door v2's first screen, 2026-11-17)
 FOLD_W, FOLD_H = 1280, 645
+# a wide monitor, where the hero's scale is over 1: the first screen is measured here too (check_wide)
+WIDE_W, WIDE_H = 1920, 969
 # The seven tasks (2026-11-16, the users' and Erin's feedback) and an eighth, the Query Builder. Each is
 # reached from the first screen in ONE step: (id, the words a failure prints, the href that answers it,
 # where it may be answered). "hero" is a visible link under the bar — a start card's button or a link
@@ -2370,6 +2377,13 @@ def check_first_screen(where, H, width, fails, notes, fold=False):
     for a, b in zip(cards, cards[1:]):
         if b["top"] < a["bottom"] - 1 and b["left"] < a["right"] - 1 and a["left"] < b["right"] - 1:
             fails.append(f"{where}: start cards {a['title']!r} and {b['title']!r} overlap")
+    # what lies under the first screen keeps the cards' column (Ben, 2026-12-03: the hero grows with the window and the
+    # Latest band stayed in the site's 1170 px container, 302 px narrower than the cards at 1920)
+    if cards:
+        left, right = min(c["left"] for c in cards), max(c["right"] for c in cards)
+        for u in H.get("under") or []:
+            if abs(u["left"] - left) > 2 or abs(u["right"] - right) > 2:
+                fails.append(f"{where}: {u['q']} spans {u['left']}–{u['right']}px, not the start cards' {left}–{right}px")
     # the strip of links sits under the cards, never over the last one (it is absolutely placed for one
     # line at desktop width; wrapped on a phone it rode up over the third card until c38911f)
     if strip and cards and strip["top"] < max(c["bottom"] for c in cards) - 1:
@@ -2414,6 +2428,17 @@ def check_fold(where, r, fails, notes):
     if r.get("scrollWidth", 0) > r.get("width", 0) + 1:
         fails.append(f"{where}: horizontal scroll — scrollWidth {r['scrollWidth']} > {r['width']}")
     check_first_screen(where, H, FOLD_W, fails, notes, fold=True)
+
+
+def check_wide(where, r, fails, notes):
+    """the first screen and the column under it on a wide monitor, WIDE_W x WIDE_H (FOLD_PROBE)"""
+    H = r.get("fold")
+    if not H:
+        fails.append(f"{where}: no first screen (section.hero) to measure")
+        return
+    if r.get("scrollWidth", 0) > r.get("width", 0) + 1:
+        fails.append(f"{where}: horizontal scroll — scrollWidth {r['scrollWidth']} > {r['width']}")
+    check_first_screen(where, H, WIDE_W, fails, notes)
 
 
 def hierarchy_faults(sp):
@@ -4014,6 +4039,14 @@ def main():
                     fails.append(f"{where}: {r['error']}")
                 else:
                     check_fold(where, r, fails, notes)
+                print(f"{'FAIL' if len(fails) > before else 'ok  '} {where}")
+                where = f"{url} @{WIDE_W}x{WIDE_H} {theme}"
+                r = probe(url, WIDE_W, theme, a.browser, a.wait, height=WIDE_H, js=FOLD_PROBE)
+                before = len(fails)
+                if "error" in r:
+                    fails.append(f"{where}: {r['error']}")
+                else:
+                    check_wide(where, r, fails, notes)
                 print(f"{'FAIL' if len(fails) > before else 'ok  '} {where}")
                 good = check_heading(url, theme, a.browser, a.wait, fails, notes)
                 print(f"{'ok  ' if good else 'FAIL'} {url} start heading, {len(HEADING_WINDOWS)} windows, {theme}")

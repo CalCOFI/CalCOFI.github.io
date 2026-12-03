@@ -321,14 +321,20 @@ body:has(.hero) .cc-wave-auto { --cc-wave-slim-h: 22px; --cc-wave-h: 13px; }
    end over the numbers, at every size */
 @media (min-width: 901px) {
   /* under 1300 px the hero is the site's container (1170) less its padding (48): 1122 px of text */
-  body:has(.hero) .cc-header { --hz: .9; --hcol: 1122px; padding-left: max(calc(var(--space, 8px) * 2), calc((100% - var(--hz) * var(--hcol)) / 2)); padding-right: max(calc(var(--space, 8px) * 2), calc((100% - var(--hz) * var(--hcol)) / 2)); }
+  /* --lz: the Latest band's own sizes (style.css), 1 at the laptop's .9 and growing with the cards above; never under 1 */
+  body:has(.hero) { --hz: .9; --hcol: 1122px; --lz: max(1, calc(var(--hz) / .9)); }
+  body:has(.hero) .cc-header { padding-left: max(calc(var(--space, 8px) * 2), calc((100% - var(--hz) * var(--hcol)) / 2)); padding-right: max(calc(var(--space, 8px) * 2), calc((100% - var(--hz) * var(--hcol)) / 2)); }
+  /* and so do the band and the footer under the hero (Ben, 2026-12-03: in the site's own 1170 px container they were far
+     narrower than the cards above on a wide monitor): the same column, the same gutter, at every step of the scale */
+  body:has(.hero) .latest > .cc-container, body:has(.hero) .v2-footer > .cc-container, body:has(.hero) .cc-footer-bar > .cc-container {
+    max-width: calc((var(--hcol) + var(--space, 8px) * 6) * var(--hz)); padding-left: calc(var(--space, 8px) * 3 * var(--hz)); padding-right: calc(var(--space, 8px) * 3 * var(--hz)); }
 }
-@media (min-width: 1300px) { body:has(.hero) .cc-header { --hcol: 1272px; } }
-@media (min-width: 1700px) and (min-height: 820px) { body:has(.hero) .cc-header { --hz: 1; } }
-@media (min-width: 1900px) and (min-height: 900px) { body:has(.hero) .cc-header { --hz: 1.12; } }
-@media (min-width: 2200px) and (min-height: 1050px) { body:has(.hero) .cc-header { --hz: 1.28; } }
-@media (min-width: 2500px) and (min-height: 1200px) { body:has(.hero) .cc-header { --hz: 1.45; } }
-@media (min-width: 3200px) and (min-height: 1550px) { body:has(.hero) .cc-header { --hz: 1.85; } }
+@media (min-width: 1300px) { body:has(.hero) { --hcol: 1272px; } }
+@media (min-width: 1700px) and (min-height: 820px) { body:has(.hero) { --hz: 1; } }
+@media (min-width: 1900px) and (min-height: 900px) { body:has(.hero) { --hz: 1.12; } }
+@media (min-width: 2200px) and (min-height: 1050px) { body:has(.hero) { --hz: 1.28; } }
+@media (min-width: 2500px) and (min-height: 1200px) { body:has(.hero) { --hz: 1.45; } }
+@media (min-width: 3200px) and (min-height: 1550px) { body:has(.hero) { --hz: 1.85; } }
 
 /* the cards higher (Betty, 2026-11-19): on a tall window "Where do you want to start?" and the cards sat at the very
    bottom with a wide band of empty sea above them; they now stand a tenth of the window above the edge, and the strip
