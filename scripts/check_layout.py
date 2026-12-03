@@ -927,7 +927,8 @@ async (w, d) => {
       openOnLoad: openNow(),
       heightOnLoad: d.documentElement.scrollHeight,
       latest: (b => b && { h: px(b.getBoundingClientRect().height), top: px(b.getBoundingClientRect().top + w.scrollY),
-        cards: [...b.querySelectorAll(".latest-card")].map(c => ({ t: c.dataset.t, links: c.querySelectorAll("a[href]").length })) })(d.querySelector("section.latest")),
+        pins: [...b.querySelectorAll(".latest-pin")].map(c => c.querySelectorAll("a[href]").length),
+        cards: [...b.querySelectorAll(".latest-card:not(.latest-pin)")].map(c => ({ t: c.dataset.t, links: c.querySelectorAll("a[href]").length })) })(d.querySelector("section.latest")),
       footerTop: d.querySelector("footer") ? px(d.querySelector("footer").getBoundingClientRect().top + w.scrollY) : null,
       // every yellow button a panel carries, by what is painted (a class is not a colour)
       panelCtas: panels.map(p => ({ id: p.id, yellow: [...p.querySelectorAll("a, button")].filter(isYellow)
@@ -3520,6 +3521,8 @@ def check(path, r, width, theme, fails, notes):
                 kinds = [c["t"] for c in lt["cards"]]
                 if not 1 <= len(kinds) <= 3 or len(set(kinds)) != len(kinds) or any(c["links"] != 1 for c in lt["cards"]):
                     fails.append(f"{where}: the Latest band's cards are {lt['cards']}; one to three, of different kinds, one link each")
+                if lt["pins"] not in ([], [1]):
+                    fails.append(f"{where}: the Latest band's pinned cards hold {lt['pins']} links; at most one card, with one link")
         dv = fr.get("drive")
         if not dv:
             fails.append(f"{where}: the first screen has no link to #monitor and #program to open the panels with")
