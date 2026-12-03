@@ -9,8 +9,10 @@
 #           notes heading that is not the story)
 #   title:  one line, declarative
 #   body:   one or two sentences
-#   image:  a story or a tutorial: its 16:9 picture in images/latest/ (480 x 270; drawn 136 px wide), for the front door's Latest band
+#   image:  a story or a tutorial: its 16:9 picture in images/latest/ (480 x 270, drawn 124 px wide; a pinned row's 800 x 450), for the front door's Latest band
 #   card:   the same: one short line for that band, where the body is too long for a card
+#   pin:    true keeps the row in its own place beside the Latest band as the news moves on (the introduction; the newest
+#           pinned row wins)
 #   video:  true when the picture is a film's frame (it wears a play mark)
 #   url:    where to read more (a story: its page under /stories/; a tutorial: under /tutorials/)
 #
@@ -35,6 +37,7 @@
   image: /images/latest/intro.jpg
   card: "What CalCOFI.io is, and three ways to start."
   video: true
+  pin: true
 
 - date: 2026-11-17   # the day PR #45 was reconciled; set this to the day it is merged
   type: site
@@ -56,6 +59,7 @@
   title: "A tour of the CalCOFI.io database"
   body: "The recorded tour of 12 November: calcofi.io, the Explorer and CTD transects, how the tables fit together, and the data in R and Python. With the slides, the notes, the scripts and what attendees asked for."
   url: /tutorials/db-tour-2026-11/
+  card: "The recorded tour, with its slides, notes and scripts."
 
 - date: 2026-09-07
   type: site
