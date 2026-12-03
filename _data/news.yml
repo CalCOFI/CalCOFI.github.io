@@ -9,7 +9,7 @@
 #           notes heading that is not the story)
 #   title:  one line, declarative
 #   body:   one or two sentences
-#   image:  a story or a tutorial: its 16:9 picture in images/latest/ (640 x 360), for the front door's Latest band
+#   image:  a story or a tutorial: its 16:9 picture in images/latest/ (480 x 270; drawn 136 px wide), for the front door's Latest band
 #   card:   the same: one short line for that band, where the body is too long for a card
 #   video:  true when the picture is a film's frame (it wears a play mark)
 #   url:    where to read more (a story: its page under /stories/; a tutorial: under /tutorials/)

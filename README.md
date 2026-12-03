@@ -415,8 +415,10 @@ release or a dataset entry — the release does.
 
 **The front door's Latest band** (`_includes/latest.html`, Ben 2026-12-02) is the newest tutorial, story and release of
 that log, by rule (`latest` in `_plugins/news.rb`, asserted by `_test/news_latest_test.rb`): nobody picks a card. It lies
-under the first screen, after the panels. A hand-written row may carry `image:` (16:9, `images/latest/`), `card:` (one
-short line) and `video: true`; a release wears its glyph.
+under the first screen, after the panels, as compact bordered tiles with the picture beside the words (Ben, 2026-12-03).
+A hand-written row may carry `image:` (16:9, `images/latest/`; drawn 136 px wide, so a film's thumbnail and not a frame
+of it, with the upper right clear for the play mark), `card:` (one short line) and `video: true`; a release wears its
+glyph.
 
 A `news.yml` row carrying `version:` or `dataset_key:` **replaces** the generated entry of that key —
 for a wrong `since_version`, or a notes heading that is not the story. The header's **News** link
