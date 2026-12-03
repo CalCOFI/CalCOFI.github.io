@@ -1,0 +1,66 @@
+{%- comment -%}
+  Under the front door's first screen (Ben, 2026-12-02; in two columns 2026-12-03):
+    New here?  the pinned entry of the ship's log (site.data.latest_pin: the introduction), which stays as the news moves
+    Latest     the newest entry of each of three kinds, a tutorial, a story and a release, newest first, chosen by rule
+               and never by hand (site.data.latest, from _plugins/news.rb). A kind with no entry draws no tile.
+  With no pin, Latest takes the whole width; with neither, there is no band. One job per slot of a tile:
+    chip    the kind of thing, and its date (the pin wears neither: it is not news)
+    title   the entry's own title, the link
+    line    `card:` of its news.yml row when it has one, else the entry's body (a release: its counts and its DOI)
+  The picture is the row's `image:` (16:9, in images/latest/): of a film its thumbnail, which must read at 124 px wide
+  and leave the upper right clear for the play mark. An entry without one wears the glyph of its kind.
+{%- endcomment -%}
+{%- assign latest = site.data.latest -%}
+{%- assign pin = site.data.latest_pin -%}
+{%- if latest.size > 0 or pin -%}
+<section class="cc-band latest{% if pin %} has-pin{% endif %}" id="latest" aria-label="New here, and the latest">
+  <div class="cc-container latest-cols">
+    {%- if pin %}
+    <div class="latest-new">
+      <div class="latest-head"><h2 class="cc-h2">New here?</h2></div>
+      <article class="latest-card latest-pin">
+        {%- if pin.image %}
+        <div class="latest-pic" aria-hidden="true">
+          <img src="{{ pin.image | relative_url }}" alt="" loading="lazy" width="800" height="450">
+          {%- if pin.video %}<i class="latest-play"></i>{% endif -%}
+        </div>
+        {%- endif %}
+        <div class="latest-b">
+          <h3><a href="{{ pin.url | relative_url }}">{{ pin.title | escape }}</a></h3>
+          {%- assign line = pin.card | default: pin.body -%}
+          {%- if line and line != "" %}<p>{{ line | escape }}</p>{% endif -%}
+        </div>
+      </article>
+    </div>
+    {%- endif %}
+    {%- if latest.size > 0 %}
+    <div class="latest-news">
+      <div class="latest-head">
+        <h2 class="cc-h2">Latest</h2>
+        <a class="cc-text-link" href="{{ '/news/' | relative_url }}">All news →</a>
+      </div>
+      <div class="latest-grid">
+        {%- for e in latest -%}
+        <article class="latest-card" data-t="{{ e.type | escape }}">
+          <div class="latest-pic{% unless e.image %} latest-glyph{% endunless %}" aria-hidden="true">
+            {%- if e.image -%}
+            <img src="{{ e.image | relative_url }}" alt="" loading="lazy" width="480" height="270">
+            {%- if e.video %}<i class="latest-play"></i>{% endif -%}
+            {%- elsif e.type == "release" -%}<i class="cc-i cc-i-el-release"></i>
+            {%- else -%}<i class="cc-i cc-i-door-learn"></i>
+            {%- endif -%}
+          </div>
+          <div class="latest-b">
+            <p class="latest-k"><span class="cc-chip cc-chip-accent">{{ e.type | escape }}</span> <time datetime="{{ e.date | escape }}">{{ e.date | date: "%-d %b %Y" }}</time></p>
+            <h3><a href="{{ e.url | relative_url }}">{{ e.title | escape }}</a></h3>
+            {%- assign line = e.card | default: e.body -%}
+            {%- if line and line != "" %}<p>{{ line | escape }}</p>{% endif -%}
+          </div>
+        </article>
+        {%- endfor -%}
+      </div>
+    </div>
+    {%- endif %}
+  </div>
+</section>
+{%- endif -%}

@@ -926,6 +926,9 @@ async (w, d) => {
       hero: H,
       openOnLoad: openNow(),
       heightOnLoad: d.documentElement.scrollHeight,
+      latest: (b => b && { h: px(b.getBoundingClientRect().height), top: px(b.getBoundingClientRect().top + w.scrollY),
+        pins: [...b.querySelectorAll(".latest-pin")].map(c => c.querySelectorAll("a[href]").length),
+        cards: [...b.querySelectorAll(".latest-card:not(.latest-pin)")].map(c => ({ t: c.dataset.t, links: c.querySelectorAll("a[href]").length })) })(d.querySelector("section.latest")),
       footerTop: d.querySelector("footer") ? px(d.querySelector("footer").getBoundingClientRect().top + w.scrollY) : null,
       // every yellow button a panel carries, by what is painted (a class is not a colour)
       panelCtas: panels.map(p => ({ id: p.id, yellow: [...p.querySelectorAll("a, button")].filter(isYellow)
@@ -3504,13 +3507,22 @@ def check(path, r, width, theme, fails, notes):
             fails.append(f"{where}: ?door={mdoor.group(1)} opened {fr['openOnLoad']}, expected "
                          f"[{FRONT_ANCHORS[mdoor.group(1)]!r}]")
         # one screen (was FRONT_MAX_H): with nothing open the first screen ends at the window's bottom
-        # and only the footer follows it
+        # and only the Latest band (Ben, 2026-12-02: the newest tutorial, story and release) and the footer follow it
         if not names_one and width >= 1400:
             if H["bottom"] > H["innerH"] + 1:
                 fails.append(f"{where}: the first screen ends at {H['bottom']}px, below the {H['innerH']}px window: it is more than one screen")
-            gap = None if fr.get("footerTop") is None else fr["footerTop"] - H["bottom"]
+            lt = fr.get("latest")
+            gap = None if fr.get("footerTop") is None else fr["footerTop"] - H["bottom"] - (lt["h"] if lt else 0)
             if gap is None or gap > 2:
-                fails.append(f"{where}: {gap}px lie between the first screen and the footer with no panel open; nothing should")
+                fails.append(f"{where}: {gap}px lie between the first screen and the footer with no panel open, beside the Latest band; nothing should")
+            if not lt:
+                fails.append(f"{where}: no Latest band under the first screen")
+            else:
+                kinds = [c["t"] for c in lt["cards"]]
+                if not 1 <= len(kinds) <= 3 or len(set(kinds)) != len(kinds) or any(c["links"] != 1 for c in lt["cards"]):
+                    fails.append(f"{where}: the Latest band's cards are {lt['cards']}; one to three, of different kinds, one link each")
+                if lt["pins"] not in ([], [1]):
+                    fails.append(f"{where}: the Latest band's pinned cards hold {lt['pins']} links; at most one card, with one link")
         dv = fr.get("drive")
         if not dv:
             fails.append(f"{where}: the first screen has no link to #monitor and #program to open the panels with")

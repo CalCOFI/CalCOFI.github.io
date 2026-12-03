@@ -101,10 +101,24 @@ module CalCOFI
         t = TYPES.include?(r["type"]) ? r["type"] : "site"
         entries << { "date" => r["date"].to_s, "type" => t, "key" => r["key"] || r["dataset_key"] || r["version"],
                      "title" => r["title"], "body" => r["body"].to_s, "url" => r["url"] }
+        # what the front door's Latest band draws of it, when the row carries them
+        %w[image card video pin].each { |k| entries.last[k] = r[k] if r[k] }
       end
 
       entries.each { |e| e["date"] = e["date"].to_s[0, 10] }
       entries.sort_by { |e| [e["date"], TYPES.index(e["type"]) || 9] }.reverse
+    end
+
+    # the front door's Latest band (_includes/latest.html): the newest entry of each of these kinds, newest first.
+    # A rule, not a choice, so the band follows the log and nobody curates it. The one exception is beside it: a row
+    # with `pin: true` (the introduction) keeps its place as the news moves on, and is never also a Latest tile.
+    LATEST = %w[tutorial story release].freeze
+    def pinned(entries) = entries.select { |e| e["pin"] }.max_by { |e| e["date"].to_s }
+
+    def latest(entries)
+      rest = entries.reject { |e| e["pin"] }
+      LATEST.filter_map { |t| rest.select { |e| e["type"] == t }.max_by { |e| e["date"].to_s } }
+            .sort_by.with_index { |e, i| [-e["date"].to_s.delete("-").to_i, i] }
     end
 
     def atom(site, entries)
@@ -153,6 +167,8 @@ module CalCOFI
     def generate(site)
       entries = News.build(site)
       site.data["log"] = entries
+      site.data["latest"] = News.latest(entries)
+      site.data["latest_pin"] = News.pinned(entries)
       site.pages << NewsPage.new(site, "/", "feed.xml", { "layout" => nil, "sitemap" => false }, News.atom(site, entries))
       Jekyll.logger.info "news:", "#{entries.size} entries (#{News::TYPES.map { |t| "#{entries.count { |e| e['type'] == t }} #{t}" }.join(' · ')})"
     end

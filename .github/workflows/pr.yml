@@ -54,6 +54,7 @@ jobs:
           ruby _test/browse_test.rb
           ruby _test/finder_test.rb
           ruby _test/dataset_extras_test.rb
+          ruby _test/news_latest_test.rb
           python3 _test/check_layout_exemplars_test.py
           python3 _test/check_layout_downloads_test.py
           python3 _test/check_layout_front_test.py

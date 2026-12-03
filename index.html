@@ -592,6 +592,9 @@ SELECT * FROM read_json('{{ rel.catalog_url }}')</pre>
   </div>
 </section>
 
+{%- comment -%} after the panels, so it lies right under the first screen when none is open and under the open one when one is {%- endcomment -%}
+{% include latest.html %}
+
 <script defer src="{{ '/assets/section.js' | relative_url }}"></script>
 <script defer src="{{ '/assets/reach.js' | relative_url }}"></script>
 {%- comment -%}

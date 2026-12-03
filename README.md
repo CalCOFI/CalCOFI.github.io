@@ -413,6 +413,14 @@ release or a dataset entry — the release does.
 | story | [`_data/news.yml`](_data/news.yml) | whoever made it: something the data show — a cruise's finding, a film made from the release | on push to `main` | its page under `/stories/` |
 | tutorial | [`_data/news.yml`](_data/news.yml) | whoever gave it: a recorded walk-through, dated the day it was given, with its recording, slides, notes and scripts | on push to `main` | its page under `/tutorials/` |
 
+**The front door's Latest band** (`_includes/latest.html`, Ben 2026-12-02) is the newest tutorial, story and release of
+that log, by rule (`latest` and `pinned` in `_plugins/news.rb`, asserted by `_test/news_latest_test.rb`): nobody picks a card. It lies
+under the first screen, after the panels, as compact bordered tiles with the picture beside the words (Ben, 2026-12-03).
+A hand-written row may carry `image:` (16:9, `images/latest/`; drawn 124 px wide, so a film's thumbnail and not a frame
+of it, with the upper right clear for the play mark), `card:` (one short line) and `video: true`; one
+without a picture wears the glyph of its kind. The tiles are newest first. Beside them, under **New here?**, the row with
+`pin: true` (the introduction) keeps its place as the news moves on, and is never also a Latest tile.
+
 A `news.yml` row carrying `version:` or `dataset_key:` **replaces** the generated entry of that key —
 for a wrong `since_version`, or a notes heading that is not the story. The header's **News** link
 wears a dot while an entry is under 30 days old. Type chips are the accent tint — **never `--warn`**:
