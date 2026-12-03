@@ -49,21 +49,20 @@
   if (hero) {
     // and the words and cards fit inside it (Betty, 2026-11-19): assets/hero.css picks the hero's scale (--hs, which
     // every length of the text layer is written in) for the window's size; where that still pushes the cards past
-    // the window's bottom edge, the scale is brought down until they fit (never below .75), and the header's column
-    // follows the same scale (--hz) so the logo stays over the words
-    var head = document.querySelector('.cc-header');
+    // the window's bottom edge, the scale is brought down until they fit (never below .75), and the header's
+    // column, the Latest band's and the footer's follow the same scale (--hz, on the body) so their edges stay on the words'
     var fit = function () {
       var top = Math.round(hero.getBoundingClientRect().top + window.scrollY);
       hero.style.setProperty('--hero-top', top + 'px');
       hero.style.removeProperty('--hs');
-      if (head) head.style.removeProperty('--hz');
+      document.body.style.removeProperty('--hz');
       if (window.innerWidth < 901) return;
       var z = parseFloat(getComputedStyle(hero).getPropertyValue('--hs')) || 1, z0 = z, room = window.innerHeight - top;
       for (var n = 0; n < 6 && hero.offsetHeight > room + 1 && z > 0.75; n++) {
         z = Math.max(0.75, Math.floor(z * Math.min(0.98, room / hero.offsetHeight) * 100) / 100);
         hero.style.setProperty('--hs', z);
       }
-      if (head && z !== z0) head.style.setProperty('--hz', z);
+      if (z !== z0) document.body.style.setProperty('--hz', z);
     };
     fit(); window.addEventListener('resize', fit); window.addEventListener('load', fit);
   }
