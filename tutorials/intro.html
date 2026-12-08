@@ -5,18 +5,20 @@ description: "A five-minute video for a first visit to CalCOFI.io: what it is an
 permalink: /tutorials/intro/
 ---
 {%- comment -%}
-  A tutorial (the ship's log type `tutorial`, _data/news.yml): the intro film, recorded 30 November 2026 and rendered
+  A tutorial (the ship's log type `tutorial`, _data/news.yml): the intro film, recorded 8 December 2026 and rendered
   from CalCOFI/videos (intro/cues.json). The film and its poster are in the public files bucket, not in this repo:
   a new cut goes up under its own date (the older one stays where it was, and a cached film never plays under new captions);
-  `film` below names it, so this page's link does not change. The captions
+  `film` below names it, so this page's link does not change. `long` is the longer cut of the same take (the cues the short
+  cut skips, `variants.short.skip` in cues.json), linked at the foot of the page with the times of what it adds. The captions
   (tutorials/intro.vtt) are served from here, because a caption track from another origin needs CORS. When the film
   is cut again, replace intro.vtt, the chapter times and the transcript below from the film's own captions.srt,
   chapters.txt and cue sheet; the facts line under the film (length, release shown) changes with them.
 {%- endcomment -%}
-{%- assign film = "https://storage.googleapis.com/calcofi-files-public/videos/intro/calcofi-io_intro_2026-12-02" -%}
+{%- assign film = "https://storage.googleapis.com/calcofi-files-public/videos/intro/calcofi-io_intro_2026-12-08" -%}
+{%- assign long = "https://storage.googleapis.com/calcofi-files-public/videos/intro/calcofi-io_intro_2026-12-08_long" -%}
 <section class="cc-band story-page tutorial-page">
   <div class="cc-container">
-    <div class="cc-eyebrow">Tutorial · recorded 30 November 2026 · 5 minutes</div>
+    <div class="cc-eyebrow">Tutorial · recorded 8 December 2026 · 5 minutes</div>
     <h1 class="cc-h1">An introduction to CalCOFI.io</h1>
     <p class="cc-lede">New to CalCOFI.io? Start here. In five minutes: what it is and why it exists, then a walk from
       the front page through its three ways to start: see the data on a map, download the files, or pull only what
@@ -29,13 +31,13 @@ permalink: /tutorials/intro/
           <track kind="captions" src="{{ '/tutorials/intro.vtt' | relative_url }}" srclang="en" label="English">
         </video>
       </div>
-      <figcaption>5 minutes 17 seconds, with captions. It shows release v2026.11.26; the numbers on the pages grow
+      <figcaption>5 minutes 13 seconds, with captions. It shows release v2026.11.26; the numbers on the pages grow
         with each release. If the player does not load, <a href="{{ film }}.mp4">open the video file</a>
-        (1920 × 1080, 93 MB).</figcaption>
+        (1920 × 1080, 76 MB).</figcaption>
     </figure>
 
     <ul class="tutorial-materials">
-      <li><a href="{{ film }}.mp4"><b>Video</b></a><span>5:17, to watch or download</span></li>
+      <li><a href="{{ film }}.mp4"><b>Video</b></a><span>5:13, to watch or download</span></li>
       <li><a href="#transcript"><b>Transcript</b></a><span>every word, on this page</span></li>
       <li><a href="https://calcofi.io/docs/faq.html"><b>Questions</b></a><span>the frequently asked questions</span></li>
       <li><a href="https://calcofi.io/docs/"><b>Documentation</b></a><span>the guides, when you want more</span></li>
@@ -46,13 +48,13 @@ permalink: /tutorials/intro/
       <p class="tutorial-note">Select a time to jump to that part.</p>
       <ol class="tutorial-chapters">
         <li><time data-t="0">0:00</time> Welcome: who we are, and CalCOFI since 1949</li>
-        <li><time data-t="60">1:00</time> Why CalCOFI.io: one pipeline, one standard format, dated releases</li>
-        <li><time data-t="143">2:23</time> The front page: what is sampled, and the three ways to start</li>
-        <li><time data-t="177">2:57</time> See it on a map: the Explorer and its six lenses</li>
-        <li><time data-t="213">3:33</time> Download the files: the catalog, a dataset page, what is in the zip</li>
-        <li><time data-t="249">4:09</time> Pull only what you need: the Query Builder, R and Python</li>
-        <li><time data-t="264">4:24</time> More apps: CTD Transects</li>
-        <li><time data-t="291">4:51</time> The feedback button</li>
+        <li><time data-t="56">0:56</time> Why CalCOFI.io: one pipeline, one standard format, dated releases</li>
+        <li><time data-t="132">2:12</time> The front page: what is sampled, and the three ways to start</li>
+        <li><time data-t="164">2:44</time> See it on a map: the Explorer, its six lenses and a section in 3D</li>
+        <li><time data-t="210">3:30</time> Download the files: the catalog, a dataset page, what is in the zip</li>
+        <li><time data-t="245">4:05</time> Pull only what you need: the Query Builder, R and Python</li>
+        <li><time data-t="260">4:20</time> More apps: CTD Transects</li>
+        <li><time data-t="288">4:48</time> The feedback button</li>
       </ol>
 
       <h2 class="cc-h2">What it shows</h2>
@@ -61,7 +63,8 @@ permalink: /tutorials/intro/
         original datasets as the authoritative source. CalCOFI.io brings a copy of each into one shared database,
         in one standard format, and publishes it as dated releases that are never altered.</p>
       <p><b>See it on a map.</b> The Explorer shows one species or one measurement at a time, across every dataset,
-        through six lenses, and every view is a link you can share.</p>
+        through six lenses, one at a time; a section along one cruise also stands in 3D over the sea floor. Every view
+        is a link you can share.</p>
       <p><b>Download the files.</b> The catalog is grouped by what was measured. Each dataset has its own page with
         one download button. The download is a zip: start with <code>obs.csv</code>; the other files explain every
         column and give the licence and how to cite the people who collected the data.</p>
@@ -84,7 +87,7 @@ permalink: /tutorials/intro/
         <p>They couldn't easily be seen together, and combining them was slow, careful work.</p>
         <p>So we modernized the whole system around one pipeline. Providers keep their original datasets as the authoritative source. CalCOFI.io brings a copy of each into a shared database: the same data, one standard format, with one set of stations, species names and measurement units.</p>
         <p>Every dataset is stored in a common set of tables. This shared schema is the real power: the same query across any and all datasets can drive the website, applications, and functions in R or Python.</p>
-        <p>We publish the integrated database as dated releases. A published release is never altered: new data go into a new release, and the apps show them right away. What was hard is now easy: sardine larvae and temperature can sit on the same map and in the same table, saving you hundreds of hours.</p>
+        <p>We publish the integrated database as dated releases. A published release is never altered: new data go into a new release, and the apps show them right away. What was hard is now easy: sardine larvae and temperature can sit on the same map and in the same table, saving you a lot of painstaking time.</p>
         <p>One goal drives all of it: less time between an observation at sea and information you can act on. Let me show you.</p>
         <h3>The front door</h3>
         <p>This is calcofi.io: more than seventy-five years, more than eight hundred fifty cruises, about a thousand species and hundreds of millions of measurements.</p>
@@ -92,7 +95,8 @@ permalink: /tutorials/intro/
         <p>The page asks one question: where do you want to start? See it on a map, download the files, or pull only what you need. We’ll open each one. And wherever you are, this button sends us your feedback.</p>
         <h3>Card one: see it on a map</h3>
         <p>First, see it on a map. The Explorer shows one species or one measurement at a time, across every dataset, under a title you can edit like a sentence. These are sardine larvae.</p>
-        <p>Six lenses show the same data six ways, summarized: by station, in hexagons, by region, as contours, along one cruise, or sliced down through the water.</p>
+        <p>Six lenses show the same data six ways, summarized. By station. In hexagons. By region. As contours. Along one cruise. Or sliced down through the water.</p>
+        <p>In 3D, the same slice hangs like a curtain over the sea floor, turned toward the coast.</p>
         <p>No server does this work. The queries run right in your browser, so every view is a link you can share, and every download carries its citation and its code to extract the exact same data.</p>
         <h3>Card two: download the files</h3>
         <p>Second, download the files. Datasets opens the catalog, grouped by what was measured. Species and measurements have catalogs of their own.</p>
@@ -108,6 +112,24 @@ permalink: /tutorials/intro/
         <p>That's CalCOFI.io: find it, see it, pull it and cite it.</p>
         <p>One last request: we need your feedback. Every page has a feedback button. Click it. Tell us what’s confusing or missing or slow. That’s how CalCOFI.io gets more efficient, easier to navigate and clearer for everyone. Thanks for watching.</p>
       </details>
+
+      <h2 class="cc-h2" id="longer-cut">The longer cut</h2>
+      <p>The same recording also makes a <a href="{{ long }}.mp4">longer cut, 6 minutes 7 seconds</a> (1920 × 1080,
+        85 MB, without captions), with four passages this one leaves out. Each time opens the longer cut there.</p>
+      <ul class="tutorial-extras">
+        <li><a href="{{ long }}.mp4#t=125">2:05</a> <b>FAIR data.</b> The aim is data that are FAIR. Findable: every
+          dataset has a page that search engines and catalogs can read. Accessible: open files, no login.
+          Interoperable: formats your tools already speak. Reusable: a DOI on every release, and public code.</li>
+        <li><a href="{{ long }}.mp4#t=217">3:37</a> <b>A second variable.</b> You can also add a second variable.
+          Here's the sea temperature in the same hexagons as the sardine larvae: biology and environment, side by
+          side.</li>
+        <li><a href="{{ long }}.mp4#t=288">4:48</a> <b>What makes it different.</b> Underneath is what makes this different. Most data systems keep the
+          database behind a firewall and answer only the questions their builders plan for. We publish all of the
+          data in cloud-optimized formats, so you can directly ask any question you like.</li>
+        <li><a href="{{ long }}.mp4#t=330">5:30</a> <b>The docs, and contributing data.</b> It is all written down in
+          one book of documentation, under Learn. And if you collect data, Contribute shows what a dataset needs,
+          and how it stays in a private preview until you as a data provider have reviewed it.</li>
+      </ul>
     </div>
 
     <ul class="story-links">
