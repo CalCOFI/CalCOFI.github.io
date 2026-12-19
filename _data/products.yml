@@ -446,8 +446,7 @@ products:
     shots: themed
     description: >-
       Python package mirroring calcofi4r — query the versioned database
-      releases with DuckDB and the CTD team's PostgreSQL working database,
-      credentials-free via .pgpass.
+      releases with DuckDB, no credentials needed.
     tech: [Python]
 
   - key: db-query
