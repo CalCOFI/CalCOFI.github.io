@@ -202,6 +202,16 @@
       {%- assign alts = alts | split: "|" -%}
       <p class="dp-bigs" id="dl-cta-s">The whole dataset as a zip, with how to cite and the licence</p>
       {%- endif -%}
+      {%- comment -%} the one link to the original, right under the whole-dataset Download and ahead of the ways to take part of it, named
+        "Original dataset at EDI" (issue 42, 2026-11-05: "original dataset at ___", and the link out first, for the reader who wants
+        the provider's own copy). "Combined from N source tables" is said only where the record marks two
+        or more NOAA ERDDAP tables `kind: source` (DatasetExtras.combined?; review F5), each then linked; tables the record
+        marks `mirror` are in the "Also on NOAA ERDDAP" fold below. {%- endcomment -%}
+      {%- if dp.combined -%}
+      <div class="dp-orig2 dp-orig2-n"><span><b>Combined from {{ dp.sources.size }} source tables</b><small>NOAA ERDDAP:{% for t in dp.sources %}{% unless forloop.first %} ·{% endunless %} <a href="{{ t.url | escape }}" target="_blank" rel="noopener">{{ t.title | escape }} ↗</a>{% endfor %}</small></span></div>
+      {%- elsif dp.src -%}
+      <a class="dp-orig2" href="{{ dp.src | escape }}" target="_blank" rel="noopener"><span><b>Original dataset {% if dp.src_portal %}at {{ dp.src_portal | escape }}{% else %}from the provider{% endif %}</b></span><em>↗</em></a>
+      {%- endif -%}
       <h4 class="dp-sh">Just part of it?</h4>
       <ul class="dp-gl">
         {%- if site.data.query_url -%}
@@ -216,14 +226,6 @@
         {%- endif -%}
         {%- if page.access.size > 0 %}<li><a href="#access" data-open-fold data-fold-tab="code"><i class="cc-i cc-i-way-api" aria-hidden="true"></i><span><b>In code</b><small>R, Python and every endpoint</small></span><em>↓</em></a></li>{% endif -%}
       </ul>
-      {%- comment -%} the one link to the original. "Combined from N source tables" is said only where the record marks two
-        or more NOAA ERDDAP tables `kind: source` (DatasetExtras.combined?; review F5), each then linked; tables the record
-        marks `mirror` are in the "Also on NOAA ERDDAP" fold below. {%- endcomment -%}
-      {%- if dp.combined -%}
-      <div class="dp-orig2 dp-orig2-n"><span><b>Combined from {{ dp.sources.size }} source tables</b><small>NOAA ERDDAP:{% for t in dp.sources %}{% unless forloop.first %} ·{% endunless %} <a href="{{ t.url | escape }}" target="_blank" rel="noopener">{{ t.title | escape }} ↗</a>{% endfor %}</small></span></div>
-      {%- elsif dp.src -%}
-      <a class="dp-orig2" href="{{ dp.src | escape }}" target="_blank" rel="noopener"><span><b>Original files from the provider</b>{% if dp.src_portal %}<small>{{ dp.src_portal | escape }}</small>{% endif %}</span><em>↗</em></a>
-      {%- endif -%}
     </div>
 
     {%- assign cite = dp.cite | default: page.cite_text -%}

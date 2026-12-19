@@ -710,7 +710,9 @@ Betty's "Full details page" (2026-11-18), as built after its review. `_includes/
 - **Measurements** lists only the types the release holds a value for (`DatasetPage.table_rows`,
   `counted_types`); the registry gives the words. **Fields** leaves out the species columns for a dataset with no
   taxa (`DatasetExtras.fields`, `bio: false`) and takes a column's words from the record's `display.column_notes`.
-- **One Download** (the side card's `#dl-btn`) and **one link to the original**. `#download` is the no-JavaScript
+- **One Download** (the side card's `#dl-btn`) and **one link to the original**, named "Original dataset at EDI" (the
+  portal's short name; "Original dataset from the provider" where the record names no portal) and placed directly under
+  the Download, ahead of "Just part of it?" (feedback 2fcbcc23a4, issue 42). `#download` is the no-JavaScript
   download options and nothing else. "Combined from N source tables" is said only where the record marks two or
   more NOAA ERDDAP tables `kind: source` (`DatasetExtras.combined?`); `mirror` tables are in a closed fold,
   "Also on NOAA ERDDAP". Under "Just part of it?": Query Builder, Dataset Finder (by station), ERDDAP, In code.
