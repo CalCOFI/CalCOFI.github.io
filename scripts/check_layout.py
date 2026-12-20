@@ -1292,6 +1292,9 @@ async (w, d) => {
           n: ((d.getElementById("cf-n") || {}).textContent || "").trim(), count: ((d.querySelector(".bd-count") || {}).textContent || "").trim(),
           treeHead: ((d.querySelector(".sp-pane-tree h2") || {}).textContent || "").trim(),
           groups: d.querySelectorAll("#cf-list .cf-gc").length,
+          // the tiles showing before "Show all N" is pressed, and that button's words
+          groupsShown: [...d.querySelectorAll("#cf-list .cf-gc")].filter(b => !b.hidden).length,
+          groupsMore: ((d.getElementById("cf-gall") || {}).textContent || "").trim(),
           // the list's rows are species (each carries its key); the other taxa a search finds are
           // listed apart, in #cf-hi, each a link to its own page
           rows: [...d.querySelectorAll("#cf-list .cf-r[data-k]")].map(a => a.textContent.replace(/\s+/g, " ").trim().slice(0, 90)),
@@ -1911,6 +1914,7 @@ MAX_GRID_H = 4400     # px at 1470 with the staging record (was 4,910)
 SPECIES_VIEWS = ["groups", "list", "tree", "matrix", "hierarchy"]
 # a view's id on main that an old link may still carry, and the view it must land on now
 SPECIES_OLD_VIEWS = {"classes": "groups"}
+SPECIES_GROUPS_FIRST = 21        # Groups' tiles before "Show all N" (assets/finder.js GROUPS_FIRST)
 MAX_SPECIES_INDEX_H = 2220   # issue #30: /species/ at 1470, nothing open — the mockup's 1,775 + 25 %
 MAX_SPECIES_PAGE_H = 1500    # issue #30: a taxon page at 1470, nothing open — ~1,200 + 25 %
 # the front door (issue #30; the seven tasks of 2026-11-16; front door v2's first screen, 2026-11-17)
@@ -2915,6 +2919,12 @@ def check(path, r, width, theme, fails, notes):
             if sp.get("view") == "groups" and not has_q:
                 if not fi["recGroups"] or fi["groups"] != fi["recGroups"]:
                     fails.append(f"{where}: Groups draws {fi['groups']} cards, finder.json has {fi['recGroups']} groups")
+                # seven rows of tiles, the rest one press away (2026-12-20: the IFCB classes took Groups to
+                # 34 tiles and the page to 2,973 px); every tile stays in the page, so the count above holds
+                elif fi["groups"] > SPECIES_GROUPS_FIRST and (fi["groupsShown"] != SPECIES_GROUPS_FIRST
+                                                                or fi["groupsMore"] != f"Show all {fi['groups']}"):
+                    fails.append(f"{where}: Groups shows {fi['groupsShown']} of {fi['groups']} tiles with nothing opened "
+                                 f"(button {fi['groupsMore']!r}), expected {SPECIES_GROUPS_FIRST} and 'Show all {fi['groups']}'")
             # the preview beside the list is drawn wherever there is room for it
             if width >= 1000 and sp.get("view") in ("groups", "list") and not (fi["pvShown"] and fi["pvTitle"]):
                 fails.append(f"{where}: the finder's preview is not drawn beside the list at {width}px")

@@ -52,6 +52,25 @@
   var KRILL_DAY_M = 300;   // euphausiids by day, migrating to the surface at night (drawn as a dashed arrow) — source: https://calcofi.org/sampling-info/methods/zooplankton-methods/
   var METS_URL    = 'https://calcofi.org/sampling-info/methods/underway_methods/';   // the meteorological sensors on the mast
 
+  /* calcofi.org was rebuilt on 2026-12-08 and these method pages have answered 404 or 403 since
+     (CalCOFI.github.io#72). Until the new site redirects them, a pin opens the Internet Archive's last
+     copy of the old page: the capture time per page is here, and a page absent from this list keeps
+     its live address. Drop a row when its page answers again (scripts/check_layout.py probes every pin). */
+  var ARCHIVED = {
+    'https://calcofi.org/sampling-info/methods/ctd-faq-circa-2020/': '20261011012927',
+    'https://calcofi.org/sampling-info/methods/dic-methods/': '20260828155349',
+    'https://calcofi.org/sampling-info/methods/ichthyoplankton-methods/': '20260906001247',
+    'https://calcofi.org/sampling-info/methods/marine-mammal-methods/': '20260721041702',
+    'https://calcofi.org/sampling-info/methods/ncog-methods/': '20261118192545',
+    'https://calcofi.org/sampling-info/methods/phytoplankton-bacterioplankton-methods/': '20260828155349',
+    'https://calcofi.org/sampling-info/methods/primary-production-methods/': '20260828155349',
+    'https://calcofi.org/sampling-info/methods/seabird-methods/': '20261118192545',
+    'https://calcofi.org/sampling-info/methods/underway_methods/': '20260906000639',
+    'https://calcofi.org/sampling-info/methods/zooplankton-methods/': '20260906000707',
+    'https://calcofi.org/data/marine-ecosystem-data/': '20260906000326'
+  };
+  function methodsHref(url) { return ARCHIVED[url] ? 'https://web.archive.org/web/' + ARCHIVED[url] + '/' + url : url; }
+
   /* ── the pins: one per category in metadata/category.csv (the record carries name, realm,
      order and counts; `#reach` hands them over), at the depth that kind of measurement lives.
      `cat` is the category's glyph id (its record key); `glyph` the sprite symbol drawn — the one
@@ -238,9 +257,10 @@
       var c = byCat[p.cat] || { name: p.cat, n: 0, held: 0, contrib: 0 };
       var held = !c.n && !c.contrib;                                                // nothing in the release, from any dataset: drawn dashed (a holding)
       var title = c.name + ' — ' + (c.n ? c.n + ' dataset' + (c.n > 1 ? 's' : '') + ' in the release' : 'not yet in the release') +
-                  (c.held ? ', ' + c.held + ' held' : '') + (c.contrib ? ', ' + c.contrib + ' contributing' : '') + ' · methods on calcofi.org';
-      var a = el('a', { href: p.href, cls: 'pin' + (held ? ' held' : ''), 'data-cat': p.cat }, pins);
-      a.setAttributeNS(XL, 'xlink:href', p.href);
+                  (c.held ? ', ' + c.held + ' held' : '') + (c.contrib ? ', ' + c.contrib + ' contributing' : '') + ' · methods on calcofi.org' + (ARCHIVED[p.href] ? ' (archived copy)' : '');
+      var href = methodsHref(p.href);
+      var a = el('a', { href: href, cls: 'pin' + (held ? ' held' : ''), 'data-cat': p.cat }, pins);
+      a.setAttributeNS(XL, 'xlink:href', href);
       el('title', { text: title }, a);
       if (p.lead) el('line', { x1: p.lead[0], y1: p.lead[1], x2: p.x, y2: p.y, cls: 'lead' }, a);
       el('circle', { cx: p.x, cy: p.y, r: 15 }, a);
