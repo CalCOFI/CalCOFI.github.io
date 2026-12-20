@@ -148,7 +148,11 @@ def main(argv=None):
 
     path = Path(args.media) if args.media else None
     if path is None:
-        found = sorted((ROOT / ".cache" / "species-media").glob("*/taxa_media.json"))
+        # the media are stored once, not once per release: the fetcher writes the sidecar at the
+        # top of .cache/species-media/ (a per-release folder is the layout before 2026-10)
+        top   = ROOT / ".cache" / "species-media" / "taxa_media.json"
+        found = [top] if top.exists() else sorted(
+            (ROOT / ".cache" / "species-media").glob("*/taxa_media.json"))
         if not found:
             sys.exit("no taxa_media.json given and none under .cache/species-media/")
         path = found[-1]
