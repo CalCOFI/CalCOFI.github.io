@@ -22,6 +22,7 @@
   var SPAN = (root.getAttribute("data-span") || "").split(",").map(Number).filter(Boolean);
   var Y0 = SPAN[0] || 0, Y1 = SPAN[1] || 0, W;
   var D = null, q = "", grp = "", sel = null, view = SP ? "groups" : "cat";
+  var GROUPS_FIRST = 21, allG = false;   // the Groups view's tiles before "Show all N": seven rows of three
   // measurements, By category: the categories the reader opened, the ones they shut during the search
   // in the box now, and whether the row in the preview is one they chose (a row chosen stays in view)
   var open = {}, shutQ = {}, chose = false;
@@ -152,10 +153,14 @@
       var hold = {}; if (q) rows.forEach(function (r) { hold[r.cls] = (hold[r.cls] || 0) + 1; });
       var gs = q ? D.groups.filter(function (g) { return hold[g.cls]; }) : D.groups;
       if (q) h += gs.length ? '<p class="cf-chip">' + n(rows.length) + " match" + (rows.length === 1 ? "" : "es") + " in " + gs.length + " group" + (gs.length === 1 ? "" : "s") + "</p>" : '<p class="cf-empty">' + none(hi) + "</p>";
-      h += '<div class="cf-gg">' + gs.map(function (g) {
+      // seven rows of tiles at first, the rest behind "Show all N" (the page's own words for a long list):
+      // the groups are most recorded first, so what folds away is the one-taxon tail. A search shows every match.
+      var fold = !q && gs.length > GROUPS_FIRST;
+      h += '<div class="cf-gg">' + gs.map(function (g, i) {
         var c = q ? n(hold[g.cls]) + " match" + (hold[g.cls] === 1 ? "" : "es") : g.n_sp ? n(g.n_sp) + " species" : n(g.n_taxa) + " " + (g.n_taxa === 1 ? "taxon" : "taxa") + ", none to species";
-        return '<button type="button" class="cf-gc" data-g="' + esc(g.cls) + '"><span class="cf-gs">' + sil(g.sil, "cf-si") + "</span><b>" + gname(g.grp, g.cls) + '</b><span class="cf-gl">' + c + " · " + big(g.n) + " records</span>" + (function (t) { return t.length ? '<span class="cf-gt">' + esc(t.join(", ")) + "</span>" : ""; })(q ? rows.filter(function (r) { return r.cls === g.cls; }).slice(0, 3).map(function (r) { return r.com || r.sci; }) : g.top) + "</button>";
+        return '<button type="button" class="cf-gc" data-g="' + esc(g.cls) + '"' + (fold && !allG && i >= GROUPS_FIRST ? " hidden" : "") + '><span class="cf-gs">' + sil(g.sil, "cf-si") + "</span><b>" + gname(g.grp, g.cls) + '</b><span class="cf-gl">' + c + " · " + big(g.n) + " records</span>" + (function (t) { return t.length ? '<span class="cf-gt">' + esc(t.join(", ")) + "</span>" : ""; })(q ? rows.filter(function (r) { return r.cls === g.cls; }).slice(0, 3).map(function (r) { return r.com || r.sci; }) : g.top) + "</button>";
       }).join("") + "</div>";
+      if (fold) h += '<p class="cf-gmore"><span>' + (allG ? "All " + gs.length : GROUPS_FIRST + " of " + gs.length) + ' groups</span><button type="button" class="cf-lnk" id="cf-gall" aria-expanded="' + allG + '">' + (allG ? "Show fewer" : "Show all " + gs.length) + "</button></p>";
       shown = q ? rows : [];
       h += hiBlock(hi);
     } else if (SP) {
@@ -198,6 +203,7 @@
     if (SP && !(view === "groups" && !grp)) h += hiBlock(hi);
     host.innerHTML = h;
     if (count) count.textContent = q ? n(rows.length) : (SP ? n(D.counts && D.counts.species_observed || rows.length) : n(rows.length));
+    var ga = document.getElementById("cf-gall"); if (ga) ga.onclick = function () { allG = !allG; draw(); var b = document.getElementById("cf-gall"); if (b) b.focus(); };
     [].forEach.call(host.querySelectorAll(".cf-gc"), function (b) { b.onclick = function () { grp = b.getAttribute("data-g"); go("list"); if (TS) TS.scrollIntoView({ block: "start" }); }; });
     var all = document.getElementById("cf-all"); if (all) all.onclick = function () { grp = ""; draw(); };
     [].forEach.call(host.querySelectorAll("[data-tab-go]"), function (b) { b.onclick = function () { go(b.getAttribute("data-tab-go")); }; });
