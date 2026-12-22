@@ -110,7 +110,11 @@
 .bd-dd[hidden] { display: none; }
 .bd-dd-g { display: flex; justify-content: space-between; padding: 8px 16px 4px; font-size: 12px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
 .bd-dd-g span { letter-spacing: 0; font-variant-numeric: tabular-nums; }
-.bd-dd-r { display: grid; grid-template-columns: 22px minmax(0, 1fr); gap: 12px; align-items: center; padding: 8px 16px; color: var(--fg); text-decoration: none; }
+.bd-dd-list [role="group"] + [role="group"] { margin-top: 4px; border-top: 1px solid var(--border); }   /* "Contains" under "Datasets" */
+/* .bd-dd .bd-dd-r, not .bd-dd-r alone: the dropdown sits inside the navy wave band, whose `.cc-wave a { color: #fff }`
+   (brand/v3/header.css) outranks a one-class rule and turned each dataset's name white on the white dropdown --
+   invisible until hovered, leaving a gap before the plain title (Betty 2026-12-17) */
+.bd-dd .bd-dd-r { display: grid; grid-template-columns: 22px minmax(0, 1fr); gap: 12px; align-items: center; padding: 8px 16px; color: var(--fg); text-decoration: none; }
 .bd-dd-r .cc-i { font-size: 19px; color: var(--accent); }
 .bd-dd-r:hover, .bd-dd-r.on { background: var(--accent-bg); }
 .bd-dd-n { min-width: 0; } .bd-dd-n b { display: block; font-size: 15px; font-weight: 600; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }

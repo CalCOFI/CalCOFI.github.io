@@ -25,6 +25,7 @@
 .dp-sec h2, .dp-about h2 { margin: 0 0 10px; font: 700 18px/1.3 var(--sans); letter-spacing: 0; text-transform: none; }
 .dp-lede { margin: 0; font-size: 16px; line-height: 1.6; }
 .dp-rest { margin: 6px 0 0; font-size: 14px; line-height: 1.55; color: var(--muted); }
+.dp-lnk.dp-less { display: block; margin-top: 6px; }   /* "Less", on its own line under the text it closes */
 .dp-note { margin: 10px 0 0; font-size: 14px; line-height: 1.5; color: var(--muted); }
 .dp-note a, .dp-page a { color: var(--accent); }
 .dp-lnk { all: unset; cursor: pointer; color: var(--accent); font-weight: 700; font-size: 13.5px; }
