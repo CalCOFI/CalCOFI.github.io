@@ -209,8 +209,9 @@ module CalCOFI
       years = (cov["years"] || []).select { |y| y["n_obs"].to_i.positive? }.map { |y| y["year"].to_i }
       ymin, ymax = cov["year_min"], cov["year_max"]
       offer = downloads(d)
-      terms = (cov["taxa"] || []).flat_map { |t| [t["common_name"], t["scientific_name"]] } +
-              (cov["variables"] || []).map { |v| lab[v.is_a?(Hash) ? v["name"] : v] }
+      # kept apart so the search can say which it matched ("Species: …" / "Measures: …"; assets/browse.js hit)
+      terms_sp = (cov["taxa"] || []).flat_map { |t| [t["common_name"], t["scientific_name"]] }
+      terms_ms = (cov["variables"] || []).map { |v| lab[v.is_a?(Hash) ? v["name"] : v] }
       {
         "key"      => d["dataset_key"],
         "name"     => d["dataset_name_short"] || d["dataset_name"] || d["dataset_key"],
@@ -225,7 +226,8 @@ module CalCOFI
         "has_label" => label,
         "has"      => Browse.has_line(has, total, 3),
         "has_long" => Browse.has_line(has, total, 6),
-        "terms"    => terms.compact.uniq.join("|"),
+        "terms_sp" => terms_sp.compact.uniq.join("|"),
+        "terms_ms" => terms_ms.compact.uniq.join("|"),
         "years"    => Browse.years_label(span_years(d), cov["temporal"]),
         "y0"       => ymin, "y1" => ymax,
         "strip"    => Browse.strip(years, span, "ys"),

@@ -22,12 +22,29 @@
   // keep each row's "what's in it" so a search can swap in "Has <match>" and put it back
   rowsEls().forEach(function (a) { var w = a.querySelector(".bd-rw"); if (w) w.setAttribute("data-orig", w.innerHTML); });
 
+  // how a search matches a dataset (Betty 2026-12-18). The dataset's own name, title, category or provider match
+  // anywhere, so "plankton" still finds Zooplankton. A species or measurement it contains matches only from the
+  // START of a word, and only from 3 letters on: "dic" used to find Chaetoceros radicans and APPENDICULARIA, which
+  // read as random. Returns true for the dataset itself, { kind, term } for something it contains, or false.
+  function wordStart(s, v) {
+    var m = new RegExp("(^|[^a-z0-9])" + v.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"), "i").exec(s || "");
+    return m ? m.index + m[1].length : -1;
+  }
   function hit(r, v) {
     var hay = [r.plain, r.name, r.full, r.cat, r.prov, r.prov_name].join(" ").toLowerCase();
     if (hay.indexOf(v) >= 0) return true;
-    var t = (r.terms || "").split("|");
-    for (var i = 0; i < t.length; i++) if (t[i].toLowerCase().indexOf(v) >= 0) return t[i];
+    if (v.length < 3) return false;
+    var lists = [["Measures", r.terms_ms], ["Species", r.terms_sp]];
+    for (var k = 0; k < lists.length; k++) {
+      var t = (lists[k][1] || "").split("|");
+      for (var i = 0; i < t.length; i++) if (t[i] && wordStart(t[i], v) >= 0) return { kind: lists[k][0], term: t[i] };
+    }
     return false;
+  }
+  // "Species: Chaetoceros <mark>radi</mark>cans" -- what matched, and the letters that matched it
+  function why(m, v) {
+    var i = wordStart(m.term, v), s = m.term;
+    return esc(m.kind) + ": " + esc(s.slice(0, i)) + "<mark>" + esc(s.slice(i, i + v.length)) + "</mark>" + esc(s.slice(i + v.length));
   }
 
   function apply() {
@@ -40,7 +57,7 @@
       var r = BY[a.dataset.k], m = v ? hit(r, v) : true, show = !!m && (!t || r.realm === t);
       a.hidden = !show;
       var w = a.querySelector(".bd-rw");
-      if (w) w.innerHTML = show && typeof m === "string" ? 'Has <mark>' + esc(m) + "</mark>" : w.getAttribute("data-orig");
+      if (w) w.innerHTML = show && m && m !== true ? why(m, v) : w.getAttribute("data-orig");
       if (show && !seen[r.key]) { seen[r.key] = 1; n++; }
     });
     [].forEach.call(document.querySelectorAll(".bd-grp"), function (g) { g.hidden = !g.querySelector(".bd-r:not([hidden])"); });
@@ -196,26 +213,38 @@
     if (!dd || !q) return;
     var v = q.value.trim().toLowerCase();
     if (!v) return ddClose();
-    var hits = [];
+    // two groups (Betty 2026-12-18): "Datasets" whose own name matches, then "Contains" -- datasets with a species
+    // or measurement that matches (see hit). A group with nothing in it is left out.
+    var ds = [], has = [];
     ROWS.forEach(function (r) {
       var m = hit(r, v);
-      if (m) hits.push({ r: r, m: m, rank: m === true ? ((r.name || "").toLowerCase().indexOf(v) === 0 || (r.plain || "").toLowerCase().indexOf(v) === 0 ? 0 : 1) : 2 });
+      if (m === true) ds.push({ r: r, m: m, rank: (r.name || "").toLowerCase().indexOf(v) === 0 || (r.plain || "").toLowerCase().indexOf(v) === 0 ? 0 : 1 });
+      else if (m) has.push({ r: r, m: m });
     });
-    hits.sort(function (a, b) { return a.rank - b.rank || a.r.order - b.r.order; });
-    // the listbox holds its options and nothing else (each with an id); the group's heading names it, and the two
-    // links to the other catalogs follow it, outside
-    var w = esc(q.value.trim()), h = "";
-    if (hits.length) h += '<div class="bd-dd-g" id="bd-dd-h">Datasets<span>' + hits.length + "</span></div>";
-    h += '<div class="bd-dd-list" id="bd-dd-list" role="listbox" aria-label="Matching datasets">';
-    hits.slice(0, 7).forEach(function (x, n) {
-      var r = x.r, why = typeof x.m === "string" ? 'Has <mark>' + esc(x.m) + "</mark>" : esc(r.cat || "");
-      h += '<a class="bd-dd-r" role="option" aria-selected="false" id="bd-dd-o' + n + '" data-dd="' + esc(r.key) + '" href="' + esc(r.url || "#") + '">' +
+    ds.sort(function (a, b) { return a.rank - b.rank || a.r.order - b.r.order; });
+    has.sort(function (a, b) { return a.r.order - b.r.order; });
+    var dsShow = ds.slice(0, has.length ? 5 : 7), hasShow = has.slice(0, 7 - dsShow.length), nAll = ds.length + has.length;
+    // the listbox holds options in labelled groups, and nothing else a screen reader reads (each option has an id;
+    // the visible group headings are aria-hidden, the group's aria-label names it); the two links to the other
+    // catalogs follow it, outside
+    var w = esc(q.value.trim()), h = "", n = 0;
+    function opt(x, small) {
+      var r = x.r;
+      return '<a class="bd-dd-r" role="option" aria-selected="false" id="bd-dd-o' + (n++) + '" data-dd="' + esc(r.key) + '" href="' + esc(r.url || "#") + '">' +
         '<i class="cc-i cc-i-' + esc(r.icon || "cat-other") + '" aria-hidden="true"></i>' +
-        '<span class="bd-dd-n"><b>' + esc(r.name) + (r.plain ? " <em>" + esc(r.plain) + "</em>" : "") + "</b><small>" + why + (r.years ? " · " + esc(r.years) : "") + "</small></span></a>";
-    });
-    if (hits.length) h += '<div class="bd-dd-all" role="option" aria-selected="false" id="bd-dd-all" data-dd="all">See all ' + hits.length + ' in the list <span aria-hidden="true">↵</span></div>';
+        '<span class="bd-dd-n"><b>' + esc(r.name) + (r.plain ? " <em>" + esc(r.plain) + "</em>" : "") + "</b><small>" + small + (r.years ? " · " + esc(r.years) : "") + "</small></span></a>";
+    }
+    function grp(label, all, shown, small) {
+      if (!shown.length) return "";
+      return '<div role="group" aria-label="' + label + '"><div class="bd-dd-g" aria-hidden="true">' + label + "<span>" + all.length + "</span></div>" +
+        shown.map(function (x) { return opt(x, small(x)); }).join("") + "</div>";
+    }
+    h += '<div class="bd-dd-list" id="bd-dd-list" role="listbox" aria-label="Matching datasets">';
+    h += grp("Datasets", ds, dsShow, function (x) { return esc(x.r.cat || ""); });
+    h += grp("Contains", has, hasShow, function (x) { return why(x.m, v); });
+    if (nAll) h += '<div class="bd-dd-all" role="option" aria-selected="false" id="bd-dd-all" data-dd="all">See all ' + nAll + ' in the list <span aria-hidden="true">↵</span></div>';
     h += "</div>";
-    if (!hits.length) h += '<p class="bd-dd-none">No dataset matches &#8220;' + w + '&#8221;</p>';
+    if (!nAll) h += '<p class="bd-dd-none">No dataset matches &#8220;' + w + '&#8221;</p>';
     var enc = encodeURIComponent(q.value.trim());
     h += '<div class="bd-dd-o"><a href="' + esc(dd.getAttribute("data-species")) + "?q=" + enc + '">Species named &#8220;' + w + '&#8221; →</a>' +
          '<a href="' + esc(dd.getAttribute("data-measurements")) + "?q=" + enc + '">Measurements named &#8220;' + w + '&#8221; →</a></div>';

@@ -21,12 +21,18 @@
   }
   function files() { var f = {}; f[D.key] = D.file || {}; return f; }
 
-  // the rest of the record's description
+  // the rest of the record's description. Open, the button moves under the extra text as "Less" (it sat at the
+  // end of the first line, above what it closes -- Betty 2026-12-17); closed, it goes back to the end of the lede.
+  // Focus follows the button, since moving an element can drop it.
   var more = document.querySelector("[data-more]"), rest = document.getElementById("dp-rest");
+  var lede = more && more.parentNode;
   if (more && rest) more.addEventListener("click", function () {
     rest.hidden = !rest.hidden;
     more.setAttribute("aria-expanded", rest.hidden ? "false" : "true");
     more.textContent = rest.hidden ? "More about the record" : "Less";
+    if (rest.hidden) { lede.appendChild(more); more.classList.remove("dp-less"); }
+    else { rest.insertAdjacentElement("afterend", more); more.classList.add("dp-less"); }
+    more.focus();
   });
 
   // the species list: 8 at first, all on request, or the ones a search finds
