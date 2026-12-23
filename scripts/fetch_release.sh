@@ -478,6 +478,11 @@ rm -f "$DATA/dataset_measurements.json"
 "$PYBIN" "$ROOT/scripts/fetch_dataset_measurements.py" --data "$DATA" ||
   echo "NOTE: per-cast measurements not measured — the dataset pages list the profile variables only" >&2
 
+# the record lists the zips and netCDF files of the release BEFORE it (they are built after it is
+# written): point those rows at this release's own files, so every page, data.json and JSON-LD agree
+python3 "$ROOT/scripts/current_files.py" "$DATA/datasets.json" "$DATA/zip_manifest.json" ||
+  echo "NOTE: could not refresh the zip and netCDF links — they may name the release before" >&2
+
 python3 - "$DATA/datasets.json" "$source_kind" "$record_url" <<'PY'
 import json, sys
 path, kind, url = sys.argv[1], sys.argv[2], sys.argv[3]
