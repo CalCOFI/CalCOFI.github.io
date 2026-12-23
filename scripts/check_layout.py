@@ -2107,18 +2107,37 @@ DATA_SECTION_GROWTH = 120
 _PROBED = {}          # pin hrefs answered once per run, not per width and theme
 
 
-def url_ok(url):
-    """200/206 to a ranged GET (HEAD is answered 405 by some hosts — build_workflows_index.R's rule)."""
+_PROBE_SAID = {}      # what each probe last answered (a status code or the error), for the report
+ARCHIVE = "https://web.archive.org/"
+
+
+def is_busy(url, code):
+    """the Wayback Machine saying "not now" (429, or any 5xx): the page is not known to be gone. Its
+    404 is a broken pin, and every other host's errors are judged as before. Two pull requests waited
+    for a 30-minute rerun on this alone (#76, #77; 2026-12-23)."""
+    return url.startswith(ARCHIVE) and (code == 429 or 500 <= code <= 599)
+
+
+def url_ok(url, wait=5):
+    """200/206 to a ranged GET (HEAD is answered 405 by some hosts — build_workflows_index.R's rule).
+    None: unreachable, or the Wayback Machine busy twice — a warning, not a failure."""
     if url in _PROBED:
         return _PROBED[url]
-    import urllib.request
+    import time, urllib.request
     req = urllib.request.Request(url, headers={"Range": "bytes=0-0", "User-Agent": "Mozilla/5.0 (calcofi.io check_layout)"})
-    try:
-        with urllib.request.urlopen(req, timeout=20) as r:
-            _PROBED[url] = r.status in (200, 206)
-    except Exception as e:  # noqa: BLE001
-        code = getattr(e, "code", None)
-        _PROBED[url] = code in (200, 206) if code else None   # None: unreachable, a warning not a failure
+    for last in (False, True):
+        try:
+            with urllib.request.urlopen(req, timeout=20) as r:
+                code, said = r.status, r.status
+        except Exception as e:  # noqa: BLE001
+            code = getattr(e, "code", None)
+            said = code or e
+        _PROBE_SAID[url] = said
+        busy = bool(code) and is_busy(url, code)
+        if last or not (busy or (code is None and url.startswith(ARCHIVE))):
+            break
+        time.sleep(wait)
+    _PROBED[url] = None if busy or not code else code in (200, 206)
     return _PROBED[url]
 
 
@@ -3719,9 +3738,9 @@ def check(path, r, width, theme, fails, notes):
             for href in fr["pins"]:
                 ok = url_ok(href)
                 if ok is None:
-                    notes.append(f"{where}: pin {href} unreachable (warning only)")
+                    notes.append(f"{where}: pin {href} unreachable: {_PROBE_SAID.get(href)} (warning only)")
                 elif not ok:
-                    fails.append(f"{where}: pin {href} does not answer 200/206")
+                    fails.append(f"{where}: pin {href} does not answer 200/206: {_PROBE_SAID.get(href)}")
 
     # ── the header: the words of _data/nav.yml and their menus (_includes/site_nav.html) ─────────
     nav = r.get("nav")
